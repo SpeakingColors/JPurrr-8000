@@ -7,7 +7,7 @@
   {
     "file": "hands-up-lead.mp3",
     "preset": "Hands Up Lead",
-    "description": "Hands Up Lead: bouncy bright octave riff over Am F C G at 138 BPM."
+    "description": "Hands Up Lead: bouncy staccato hands up hook at 142 BPM over F C G Am, call and answer, octave doubled, ending on a run up to a held high C."
   },
   {
     "file": "rolling-saw-bass.mp3",
@@ -22,11 +22,11 @@
   {
     "file": "trance-pluck-arp.mp3",
     "preset": "Trance Pluck",
-    "description": "Trance Pluck: Super Saw pluck arpeggio, longer decay and a wider filter opening (demo settings, the factory preset is unchanged)."
+    "description": "Trance Pluck: 16th Super Saw pluck arp that opens up (filter, sustain, detune) into a full Super Saw lead melody, 138 BPM."
   },
   {
     "file": "uplift-stab.mp3",
     "preset": "Uplift Stab",
-    "description": "Uplift Stab: fast syncopated chord stabs at 138 BPM, rising in energy."
+    "description": "Uplift Stab: syncopated chord stabs that open up (filter, sustain) into a held Super Saw lead over the chords, 138 BPM."
   }
 ]

@@ -1,7 +1,8 @@
 // Offline renderer for the synth engine: plays notes on a factory preset (or default patch) and writes a WAV.
 //   render_synth [--preset N|NAME] [--set id=value ...] [--notes "60@0+1.5,64@0+1.5"] [--len 3] [--sr 48000]
-//                [--os 0|1|2|4] [--style 0 CLASSIC|1 CLEAN] [--aa 0|1] [--block 256] [--out file.wav] [--pcm16] [--bench] [--list]
+//                [--ramp id=from:to:t0:t1 ...] [--os 0|1|2|4] [--style 0 CLASSIC|1 CLEAN] [--aa 0|1] [--block 256] [--out file.wav] [--pcm16] [--bench] [--list]
 // Notes are MIDI note @ start seconds + length seconds, optional :velocity (default 100).
+// --ramp moves a parameter in a straight line from 'from' at t0 seconds to 'to' at t1 seconds (like turning a knob while playing).
 // Build with tools/build_synth_tools.sh.
 #include "jpurrr/synth.h"
 #include "jpurrr/patch.h"
@@ -16,6 +17,7 @@
 using namespace jpurrr;
 
 struct Ev { double t; int note, vel; bool on; };
+struct Ramp { int idx; double from, to, t0, t1; };
 
 static void writeWav(const char* path, const std::vector<float>& l, const std::vector<float>& r, int sr, bool pcm16) {
     FILE* f = std::fopen(path, "wb");
@@ -37,12 +39,18 @@ static void writeWav(const char* path, const std::vector<float>& l, const std::v
 
 int main(int argc, char** argv) {
     EngineOptions eo; int preset = 0, sr = 48000, block = 256; double len = 3.0; const char* out = "render.wav"; bool pcm16 = false, bench = false;
-    std::string notes = "60@0+2"; std::vector<std::pair<int, int>> sets; std::string presetName;
+    std::string notes = "60@0+2"; std::vector<std::pair<int, int>> sets; std::string presetName; std::vector<Ramp> ramps;
     for (int i = 1; i < argc; ++i) {
         std::string a = argv[i];
         auto next = [&]() -> const char* { return i + 1 < argc ? argv[++i] : ""; };
         if (a == "--preset") { std::string s = next(); if (!s.empty() && std::isdigit((unsigned char) s[0])) preset = std::atoi(s.c_str()); else presetName = s; }
         else if (a == "--set") { std::string s = next(); size_t e = s.find('='); int idx = paramIndexById(s.substr(0, e).c_str()); if (idx < 0 || e == std::string::npos) { std::fprintf(stderr, "unknown param %s\n", s.c_str()); return 1; } sets.push_back({ idx, std::atoi(s.c_str() + e + 1) }); }
+        else if (a == "--ramp") {
+            std::string s = next(); size_t e = s.find('='); int idx = e == std::string::npos ? -1 : paramIndexById(s.substr(0, e).c_str());
+            Ramp r { idx, 0, 0, 0, 0 };
+            if (idx < 0 || std::sscanf(s.c_str() + e + 1, "%lf:%lf:%lf:%lf", &r.from, &r.to, &r.t0, &r.t1) != 4) { std::fprintf(stderr, "bad --ramp %s (use id=from:to:t0:t1)\n", s.c_str()); return 1; }
+            ramps.push_back(r);
+        }
         else if (a == "--notes") notes = next();
         else if (a == "--len") len = std::atof(next());
         else if (a == "--sr") sr = std::atoi(next());
@@ -93,7 +101,16 @@ int main(int argc, char** argv) {
     std::vector<float> L((size_t) total), R((size_t) total);
     size_t ei = 0; int done = 0;
     std::vector<Ev> sorted = evs; std::stable_sort(sorted.begin(), sorted.end(), [](const Ev& a, const Ev& b) { return a.t < b.t; });
+    auto applyRamps = [&](double t) {
+        if (ramps.empty()) return;
+        for (auto& r : ramps) {
+            const double u = r.t1 > r.t0 ? std::fmin(1.0, std::fmax(0.0, (t - r.t0) / (r.t1 - r.t0))) : (t >= r.t0 ? 1.0 : 0.0);
+            p.v[r.idx] = (int) std::lround(r.from + (r.to - r.from) * u);
+        }
+        p.clampAll(); s.setParams(p.v);
+    };
     while (done < total) {
+        applyRamps((double) done / sr);
         int n = std::min(block, total - done);
         while (ei < sorted.size() && sorted[ei].t * sr < done + n) {
             int off = std::max(0, (int) (sorted[ei].t * sr) - done);
