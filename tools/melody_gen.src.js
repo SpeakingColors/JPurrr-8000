@@ -115,10 +115,16 @@
         o.p = p; lastP = p; rel[b].push(barAnchorIdx >= 0 ? nearest(L, p) - barAnchorIdx : null);
       }
     }
-    /* events */
-    const ev = [], gate = GATE[fam];
+    /* events (v2: human velocities. Rolling 16ths get a groove, quick pairs and chains of stabs fade a little, 16th pickups lean in, plus +-3 jitter from its own generator so the notes never change) */
+    const ev = [], gate = GATE[fam], H = Rng((seed ^ 0x5BD1E995) >>> 0); let chain = 0, pv = null;
     for (const o of N) {
-      const accent = o.s === 0 || o.s === 8; let vel = accent ? 108 : (o.n >= 6 ? 100 : 90); if (o.b >= 4 && o.b <= 6) vel = Math.min(120, vel + 8);
+      const accent = o.s === 0 || o.s === 8; let vel = accent ? 108 : (o.n >= 6 ? 100 : 90);
+      if (fam === 'roller' && !accent) vel = (o.s % 4 === 0) ? 100 : (o.s % 2 === 0) ? 94 : 84;
+      if (o.b >= 4 && o.b <= 6) vel = Math.min(120, vel + 8);
+      chain = (pv && pv.abs + pv.n === o.abs) ? chain + 1 : 0; pv = o;
+      if (fam === 'stabs' && !accent) vel -= chain === 1 ? 8 : chain >= 2 ? 4 : 0;
+      if (fam !== 'roller' && o.s >= 12 && o.n <= 2) vel += 4;
+      vel = clamp(vel + H.n(7) - 3, 1, 127);
       const g = fam === 'stabs' ? gate : (o.n === 1 ? 80 : gate);
       ev.push([o.b * 4 + o.s / 4, Math.round(o.n * g * 2.5) / 1000, o.p - WR, vel]);
     }

@@ -209,7 +209,7 @@ MelodyGenResult melodyGenerate(int seedIn, int keyIn, int mode, int styleIn) {
     MelodyGenResult out;
     const int seed = (int) (((uint32_t) seedIn) % 16777216u) ? (int) (((uint32_t) seedIn) % 16777216u) : 1;
     const int key = mod12(keyIn), style = clampi(styleIn, 0, 5);
-    Attempt r; bool found = false; int tries = 0;
+    Attempt r; bool found = false; int tries = 0; uint32_t sdUsed = 0;
     for (; tries < 64; ++tries) {
         // the JavaScript side computes this in floating point; repeated here so both sides agree
         const double d = (double) seed * 2654435761.0 + (double) (tries * 40503);
@@ -217,7 +217,7 @@ MelodyGenResult melodyGenerate(int seedIn, int keyIn, int mode, int styleIn) {
         Rng R0(s0);
         const bool minor = mode == 0 ? true : mode == 1 ? false : R0.n(100) < 85;
         const uint32_t sd = (uint32_t) seed ^ ((uint32_t) tries * 0x9E3779B1u);
-        if (attempt(sd, key, minor, style, r) && validateA(r)) { found = true; break; }
+        if (attempt(sd, key, minor, style, r) && validateA(r)) { found = true; sdUsed = sd; break; }
     }
     if (!found) return out;
     out.ok = true; out.seed = seed; out.key = key; out.minor = r.minor; out.style = r.fam + 1; out.tries = tries;
@@ -235,11 +235,17 @@ MelodyGenResult melodyGenerate(int seedIn, int keyIn, int mode, int styleIn) {
     std::snprintf(out.chords, sizeof(out.chords), "%s", csp);
     out.n = 0;
     const int gate = GATE[r.fam];
+    Rng H(sdUsed ^ 0x5BD1E995u); int chain = 0; const Note* pv = nullptr;   // v2 human velocities: own generator, the notes never change
     for (int i = 0; i < r.nN && out.n < 136; ++i) {
         const Note& o = r.N[i];
         const bool accent = o.s == 0 || o.s == 8;
         int vel = accent ? 108 : (o.n >= 6 ? 100 : 90);
+        if (r.fam == 2 && !accent) vel = (o.s % 4 == 0) ? 100 : (o.s % 2 == 0) ? 94 : 84;
         if (o.b >= 4 && o.b <= 6) vel = std::min(120, vel + 8);
+        chain = (pv && pv->abs + pv->n == o.abs) ? chain + 1 : 0; pv = &o;
+        if (r.fam == 3 && !accent) vel -= chain == 1 ? 8 : chain >= 2 ? 4 : 0;
+        if (r.fam != 2 && o.s >= 12 && o.n <= 2) vel += 4;
+        vel = clampi(vel + H.n(7) - 3, 1, 127);
         const int g = r.fam == 3 ? gate : (o.n == 1 ? 80 : gate);
         PlayEvent& e = out.ev[out.n++];
         e.beat = (float) (o.b * 4 + o.s * 0.25);

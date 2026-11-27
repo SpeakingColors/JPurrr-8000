@@ -57,6 +57,24 @@ def chord_off(ch, tonic_pc):
     return [(root - tonic_pc) % 12, 'm' if rest.startswith('m') else 'M']
 
 
+# v2 extras (2026-11-27): rhythms and chord loops from the Studio 87 music library and a piano-house chord idea. Rhythms and chords only, no notes.
+# Weights are small so the learned character of the 22 melodies stays dominant. Format: (onset step, length in 16ths).
+EXTRA_RHYTHMS = {
+    'anthem': [(3, [(0, 4), (4, 2), (6, 2), (8, 4), (12, 2), (14, 2)]), (2, [(0, 3), (3, 3), (6, 2), (8, 6), (14, 2)]), (2, [(0, 2), (3, 1), (4, 4), (8, 2), (11, 1), (12, 4)])],
+    'run': [(3, [(0, 2), (2, 2), (4, 2), (6, 2), (8, 2), (10, 2), (12, 1), (13, 1), (14, 2)]), (2, [(0, 1), (1, 1), (2, 2), (4, 2), (6, 2), (8, 2), (10, 2), (12, 2), (14, 2)])],
+    'roller': [(2, [(0, 1), (1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1), (9, 1), (10, 1), (11, 1), (12, 2), (14, 1), (15, 1)]), (2, [(1, 1), (2, 1), (3, 1), (5, 1), (6, 1), (7, 1), (9, 1), (10, 1), (11, 1), (13, 1), (14, 1), (15, 1)])],
+    'stabs': [(4, [(0, 1), (1, 1), (4, 1), (5, 1), (8, 1), (9, 1), (12, 1), (13, 1)]), (3, [(2, 2), (6, 2), (10, 2), (14, 2)]), (4, [(0, 2), (3, 2), (6, 2), (8, 2), (11, 2), (14, 2)]), (3, [(0, 2), (2, 2), (6, 2), (8, 2), (10, 2), (14, 2)])],
+    'sparse': [(2, [(0, 4), (6, 2), (10, 2), (14, 2)]), (2, [(0, 2), (3, 2), (8, 2), (11, 2)])],
+}
+EXTRA_ENDINGS = [[(0, 2), (2, 2), (4, 4), (8, 8)], [(0, 6), (6, 2), (8, 2), (10, 2), (12, 4)]]
+M, m = 'M', 'm'
+EXTRA_PROGS = {
+    'minor': [[(0, m), (3, M), (10, M), (7, m)], [(0, m), (3, M), (10, M), (7, m), (0, m), (3, M), (10, M), (5, M)], [(0, m), (5, m), (10, M), (3, M)], [(0, m), (8, M), (5, m), (7, M)]],
+    'major': [[(5, M), (7, M), (4, m), (9, m)], [(0, M), (7, M), (9, m), (5, M)], [(9, m), (5, M), (0, M), (7, M)], [(0, M), (9, m), (5, M), (7, M)],
+              [(5, M), (7, M), (4, m), (9, m), (5, M), (7, M), (0, M), (0, M)]],
+}
+
+
 def main():
     P = pieces()
     bank = {f: collections.Counter() for f in FAMILIES}; ends = collections.Counter()
@@ -81,6 +99,14 @@ def main():
     # the last pair [0, count] of each rhythm is its weight, stored apart so the lists stay readable
     for f in FAMILIES:
         out['rhythms'][f] = [{'w': r[-1][1], 'r': r[:-1]} for r in out['rhythms'][f]]
+    for f, rows in EXTRA_RHYTHMS.items():
+        for w, r in rows: out['rhythms'][f].append({'w': w, 'r': [[s, l] for s, l in r]})
+    out['endings'] += [[[s, l] for s, l in e] for e in EXTRA_ENDINGS]
+    for k, rows in EXTRA_PROGS.items():
+        for p in rows:
+            q = [[o, qq] for o, qq in p]
+            if q not in progs[k]: progs[k].append(q)
+    out['note'] = 'Learned from the 22 uplifting trance melodies (rhythms and chord loops only), plus v2 extras (rhythms and chord loops, no notes). Written by tools/build_melody_gen.py; do not edit by hand.'
     fn = os.path.join(ROOT, 'data', 'melody_gen.json')
     json.dump(out, open(fn, 'w'), separators=(',', ':'))
     print('wrote', os.path.relpath(fn, ROOT))
