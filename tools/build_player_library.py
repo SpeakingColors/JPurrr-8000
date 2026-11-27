@@ -288,6 +288,29 @@ def main():
         ev = [[round(e[0], 3), round(e[1], 3), int(e[2]), int(round((e[3] if len(e) > 3 else 0.8) * 127))] for e in x['ev']]
         end = max(e[0] + e[1] for e in ev)
         demos.append(dict(id=x['id'], group=x['group'], name=x['name'], bpm=int(x['bpm']), ev=ev, beats=max(4, int(-(-end // 4)) * 4)))
+
+    # Makina group: 10 AI melodies (free to use as is) plus the generator-style Pulse motif the owner called a good makina melody
+    mk = json.load(open(os.path.join(ROOT, 'data', 'player_import_makina.json')))['melodies']
+    for m in mk:
+        ev = []
+        for b, bar in enumerate(m['bars']):
+            toks = bar.split()
+            if len(toks) != 16:
+                problems.append('%s bar %d has %d steps' % (m['id'], b + 1, len(toks)))
+            i = 0
+            while i < len(toks):
+                t = toks[i]
+                if t in ('.', '-'):
+                    i += 1
+                    continue
+                n = 1
+                while i + n < len(toks) and toks[i + n] == '-':
+                    n += 1
+                ev.append([b * 4 + i * 0.25, round(0.25 * n * (0.8 if n == 1 else 0.92), 3), midi(t), 108 if i % 4 == 0 else 92])
+                i += n
+        demos.append(dict(id=m['id'], group='Makina (punteo leads)', name=m['name'], bpm=m['bpm'], ev=ev, beats=len(m['bars']) * 4))
+    pm = [d for d in demos if d['id'] == 'tr_pulse_fsm'][0]
+    demos.append(dict(id='mk_pulse_fsm', group='Makina (punteo leads)', name='Pulse motif, F#m-D-A-E-F#m-D-A-E', bpm=pm['bpm'], ev=[list(e) for e in pm['ev']], beats=pm['beats']))
     seen = set()
     for d in demos:
         if d['id'] in seen:
@@ -301,7 +324,7 @@ def main():
         if d['group'] not in order:
             order.append(d['group'])
     # trance groups first
-    first = ['Uplifting trance melodies', 'Uplifting trance backings', 'Trance riffs (test patterns)']
+    first = ['Uplifting trance melodies', 'Uplifting trance backings', 'Trance riffs (test patterns)', 'Makina (punteo leads)']
     order = first + [g for g in order if g not in first]
     lib = dict(format=1, note='Built by tools/build_player_library.py. Events: [beat, length in beats, MIDI note (60 = C4), velocity 1..127].',
                groups=[dict(name=g, items=[d for d in demos if d['group'] == g]) for g in order])

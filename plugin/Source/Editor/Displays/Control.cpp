@@ -162,9 +162,9 @@ public:
             x.fillStyle(x.pal.grid); x.fillRect(28, y, 4, 1); x.fillStyle(x.pal.txt);
         }
         const float span = yDb(-60) - yDb(3); auto at = [&](float db) { return (yDb(db) - yDb(3)) / span; };
-        juce::ColourGradient grad(hex(0xff1383), 0, yDb(3), hex(0x4aa9e0), 0, yDb(-60), false);
-        grad.addColour(at(-1), hex(0xff3a9a)); grad.addColour(at(-8), hex(0xa43dff)); grad.addColour(at(-22), hex(0x6f7bf8)); grad.addColour(at(-34), hex(0x6cc9f5));
-        auto col = [](float db) { return db >= -1 ? hex(0xff3a9a) : db > -12 ? hex(0xb46bff) : hex(0x6cc9f5); };
+        juce::ColourGradient grad(hex(0xff1383), 0, yDb(3), hex(0x398bc4), 0, yDb(-60), false);
+        grad.addColour(at(-1), hex(0xff1383)); grad.addColour(at(-8), hex(0xa43dff)); grad.addColour(at(-22), hex(0x774bf9)); grad.addColour(at(-34), hex(0x6cc9f5));
+        auto col = [](float db) { return db >= -1 ? hex(0xff1383) : db > -12 ? hex(0xa43dff) : hex(0x6cc9f5); };
         const float lv[2] = { l, r }, pk[2] = { pl, pr }, bxs[2] = { 36, 62 };
         for (int k = 0; k < 2; ++k) {
             const float bx = bxs[k];

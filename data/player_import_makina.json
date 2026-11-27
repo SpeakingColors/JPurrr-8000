@@ -1,0 +1,113 @@
+{
+ "source": "AI generated makina melodies, given by the owner as free to use as is (2026-11-27). Tokens: note name starts a note, - holds, . rests, 16 per bar, C4 = 60.",
+ "melodies": [
+  {
+   "id": "mk_01",
+   "name": "Makina punteo 1, B minor, Gmaj7-A6-Bm7-F#m7",
+   "bpm": 166,
+   "bars": [
+    "F#5 - D5 B4 - D5 E5 F#5 - A5 - F#5 - E5 D5 E5",
+    "E5 - C#5 A4 - C#5 D5 E5 - A5 - G#5 - F#5 E5 D5",
+    "C#5 - D5 F#5 - A5 B5 - A5 - F#5 - D5 - E5 F#5",
+    "C#5 - - A4 - F#4 - A4 - B4 - C#5 D5 E5 F#5 A5"
+   ]
+  },
+  {
+   "id": "mk_02",
+   "name": "Makina punteo 2, F# minor, F#m-D-A-E",
+   "bpm": 170,
+   "bars": [
+    "C#5 F#5 A4 F#5 B4 F#5 C#5 F#5 E5 . C#5 . B4 . A4 B4",
+    "A4 F#5 F#4 F#5 G#4 F#5 A4 F#5 D5 . C#5 . A4 . G#4 A4",
+    "C#5 A5 E5 A5 F#5 A5 G#5 A5 E5 . C#5 . B4 . A4 C#5",
+    "B4 G#5 E5 G#5 F#5 G#5 E5 G#5 B4 C#5 D5 E5 F#5 E5 D5 B4"
+   ]
+  },
+  {
+   "id": "mk_03",
+   "name": "Makina punteo 3, E phrygian dominant, Em-Fmaj7-G6-Fmaj7",
+   "bpm": 168,
+   "bars": [
+    "E4 . E4 F4 . G#4 A4 - B4 . C5 B4 . A4 G#4 F4",
+    "E4 . F4 A4 . C5 D5 - E5 . D5 C5 . B4 A4 G#4",
+    "B4 . D5 F5 . E5 D5 - C5 . B4 A4 . G#4 A4 B4",
+    "C5 - B4 A4 G#4 F4 E4 - F4 G#4 A4 B4 C5 D5 E5 F5"
+   ]
+  },
+  {
+   "id": "mk_04",
+   "name": "Makina punteo 4, C minor, Ab-Bb-Cm-Eb",
+   "bpm": 170,
+   "bars": [
+    "Eb5 - . C5 - D5 Eb5 - . G5 - Eb5 - D5 C5 -",
+    "F5 - . D5 - Eb5 F5 - . Bb5 - G5 - F5 D5 -",
+    "G5 - . Eb5 - G5 Bb5 - . C6 - Eb6 - D6 C6 Bb5",
+    "G5 - - Eb5 - Bb4 C5 - - D5 - Eb5 - F5 G5 Bb5"
+   ]
+  },
+  {
+   "id": "mk_05",
+   "name": "Makina punteo 5, G minor, Gm-Eb-Bb-F",
+   "bpm": 172,
+   "bars": [
+    "G4 G5 . F5 D5 . Bb4 C5 D5 . G5 - F5 D5 C5 Bb4",
+    "Eb4 Eb5 . D5 Bb4 . G4 A4 Bb4 . Eb5 - D5 Bb4 A4 G4",
+    "F4 F5 . D5 Bb4 . D5 F5 Bb5 - A5 G5 F5 D5 C5 Bb4",
+    "C4 C5 . A4 F4 . A4 C5 F5 E5 D5 C5 Bb4 A4 G4 F4"
+   ]
+  },
+  {
+   "id": "mk_06",
+   "name": "Makina punteo 6, D minor, Bbmaj7-C6-Dm9-Am7",
+   "bpm": 165,
+   "bars": [
+    "F5 - - D5 - C5 D5 - A5 - - G5 - F5 E5 D5",
+    "E5 - - C5 - A4 C5 - G5 - - F5 - E5 D5 C5",
+    "E5 - - F5 - A5 D6 - C6 - - A5 - G5 F5 E5",
+    "C5 - - A4 - G4 A4 - - C5 - D5 - E5 F5 G5"
+   ]
+  },
+  {
+   "id": "mk_07",
+   "name": "Makina punteo 7, F major, Dm-Bb-F-C",
+   "bpm": 170,
+   "bars": [
+    "F5 . D5 A4 . C5 D5 . F5 . A5 - G5 . F5 D5",
+    "G5 . F5 D5 . Bb4 C5 . D5 . G5 - F5 . D5 C5",
+    "A5 - . F5 . C5 D5 . F5 . C6 - A5 . G5 F5",
+    "G5 - . E5 . C5 D5 . E5 F5 G5 A5 G5 F5 E5 D5"
+   ]
+  },
+  {
+   "id": "mk_08",
+   "name": "Makina punteo 8, A harmonic minor, Am-E7-Am",
+   "bpm": 170,
+   "bars": [
+    "E5 C5 A4 E5 A5 E5 C5 A4 F5 D5 A4 F5 A5 F5 D5 B4",
+    "E5 B4 G#4 E4 G#4 B4 D5 F5 E5 D5 C5 B4 A4 C5 E5 A5"
+   ]
+  },
+  {
+   "id": "mk_09",
+   "name": "Makina punteo 9, G major, Em-C-G-D",
+   "bpm": 166,
+   "bars": [
+    "B4 - E5 F#5 - G5 F#5 - E5 - B4 - D5 - E5 F#5",
+    "G5 - E5 C5 - E5 F#5 - G5 - B5 - A5 - G5 F#5",
+    "D5 - B4 G4 - B4 C5 - D5 - G5 - F#5 - E5 D5",
+    "A5 - - F#5 - D5 - E5 - F#5 - G5 A5 G5 F#5 E5"
+   ]
+  },
+  {
+   "id": "mk_10",
+   "name": "Makina punteo 10, F# minor, D-E-F#m-A",
+   "bpm": 174,
+   "bars": [
+    "A4 D5 F#5 A5 - G#5 F#5 - E5 F#5 A5 D6 - C#6 B5 A5",
+    "B4 E5 G#5 B5 - A5 G#5 - F#5 G#5 B5 E6 - D6 C#6 B5",
+    "C#5 F#5 A5 C#6 - B5 A5 - G#5 A5 C#6 F#6 - E6 C#6 B5",
+    "E5 A5 C#6 E6 D6 C#6 B5 A5 G#5 F#5 E5 D5 C#5 B4 A4 G#4"
+   ]
+  }
+ ]
+}
