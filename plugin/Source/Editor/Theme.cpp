@@ -1,4 +1,5 @@
 #include "Theme.h"
+#include "WoodData.h"
 #include "Fonts.h"
 using namespace jp;
 using namespace jp::layout;
@@ -101,24 +102,17 @@ void jp::drawCat(juce::Graphics& g, juce::Rectangle<float> r, juce::Colour fill)
     g.strokePath(w, juce::PathStrokeType(1.0f * s, juce::PathStrokeType::curved, juce::PathStrokeType::rounded), t);
 }
 
+static const juce::Image& woodImage(bool left) {
+    static const juce::Image l = juce::ImageFileFormat::loadFrom(jp::woodData::left, (size_t) jp::woodData::leftSize);
+    static const juce::Image r = juce::ImageFileFormat::loadFrom(jp::woodData::right, (size_t) jp::woodData::rightSize);
+    return left ? l : r;
+}
+
 void jp::drawWood(juce::Graphics& g, juce::Rectangle<float> r, bool left) {
-    // base: linear-gradient(90deg,#3d2210,#5a3419 35%,#5a3419 65%,#3d2210)
-    juce::ColourGradient base(juce::Colour(0xff3d2210), r.getX(), 0, juce::Colour(0xff3d2210), r.getRight(), 0, false);
-    base.addColour(0.35, juce::Colour(0xff5a3419)); base.addColour(0.65, juce::Colour(0xff5a3419));
-    g.setGradientFill(base); g.fillRect(r);
-    // two repeating stripe layers (periods 14 and 19 px)
-    auto stripes = [&](int period, std::initializer_list<std::tuple<int, int, juce::Colour>> bands) {
-        for (float x = r.getX(); x < r.getRight(); x += (float) period) {
-            for (auto& b : bands) {
-                const float a = x + (float) std::get<0>(b), w = (float) std::get<1>(b) - (float) std::get<0>(b);
-                auto cl = juce::Rectangle<float>(a, r.getY(), w, r.getHeight()).getIntersection(r);
-                if (!cl.isEmpty()) { g.setColour(std::get<2>(b)); g.fillRect(cl); }
-            }
-        }
-    };
-    stripes(14, { { 0, 1, juce::Colour::fromFloatRGBA(61 / 255.f, 34 / 255.f, 16 / 255.f, .55f) }, { 7, 9, juce::Colour::fromFloatRGBA(123 / 255.f, 74 / 255.f, 38 / 255.f, .40f) } });
-    stripes(19, { { 0, 1, juce::Colour::fromFloatRGBA(0, 0, 0, .18f) }, { 11, 12, juce::Colour::fromFloatRGBA(123 / 255.f, 74 / 255.f, 38 / 255.f, .25f) } });
-    // inner edge shadow: inset -6px 0 8px -4px (left cheek), inset 6px 0 8px -4px (right cheek)
+    // The cat-ui walnut (Pawphet-800 look, chosen 2026-11-27): one JPEG per side stretched to the cheek, then the inner edge shadow and a black edge.
+    const auto& img = woodImage(left);
+    if (img.isValid()) g.drawImage(img, r, juce::RectanglePlacement::stretchToFit);
+    else { g.setColour(juce::Colour(0xff5a3419)); g.fillRect(r); }
     const float ex = left ? r.getRight() : r.getX();
     juce::ColourGradient sh(juce::Colours::black.withAlpha(0.45f), ex, 0, juce::Colours::transparentBlack, left ? ex - 6.0f : ex + 6.0f, 0, false);
     g.setGradientFill(sh); g.fillRect(juce::Rectangle<float>(left ? r.getRight() - 8 : r.getX(), r.getY(), 8, r.getHeight()));
