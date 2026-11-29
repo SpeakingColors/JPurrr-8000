@@ -1604,19 +1604,26 @@
   },
   {
    "id": "ft",
-   "t": "o",
+   "t": "d",
    "label": "TYPE",
    "min": 0,
-   "max": 2,
+   "max": 9,
    "def": 2,
    "opts": [
     "HPF",
     "BPF",
-    "LPF"
+    "LPF",
+    "NOTCH",
+    "PEAK",
+    "MOOG LADDER",
+    "ACID",
+    "SCREAMER",
+    "FORMANT",
+    "COMB"
    ],
    "nosave": false,
    "mom": false,
-   "tip": "Filter type: high pass, band pass or low pass."
+   "tip": "Filter type. HPF, BPF and LPF are the JP-8000 filters. NOTCH cuts and PEAK boosts a band at the cutoff. The others are extras of this plugin: MOOG LADDER (warm, round, the bass thins out with resonance), ACID (3 pole, squelchy), SCREAMER (driven, aggressive), FORMANT (vowels: CUTOFF moves from A to E, I, O, U) and COMB (metallic, CUTOFF sets the pitch). 24 dB acts on HPF, BPF, LPF, NOTCH and PEAK. Exported to the JP-8000 as LPF."
   },
   {
    "id": "f24",
@@ -4261,6 +4268,21 @@
    "nosave": false,
    "mom": false,
    "tip": "SUPER SAW type, for the OSC 1 SUPER SAW waveform. SW 1 is our own Super Saw (the sound of every earlier version). SW 2 and SW 3 are two more voicings of the same 7 saw stack, tuned to measurements of other Super Saw sources: they change the tone, not the detune. Your sound keeps this choice. The JP-8000 has one Super Saw, so SW 2 and SW 3 are written as the normal one when you export to the synth."
+  },
+  {
+   "id": "o1hp",
+   "t": "o",
+   "label": "SAW HP",
+   "min": 0,
+   "max": 1,
+   "def": 0,
+   "opts": [
+    "SOFT",
+    "STEEP"
+   ],
+   "nosave": false,
+   "mom": false,
+   "tip": "High pass inside the SUPER SAW (OSC 1, and OSC 2 with EXTRA). SOFT is the gentle one of every earlier version. STEEP is a steeper 2 pole high pass at the note pitch, as in published Super Saw research: tighter low end, less rumble from the detuned saws. Exported to the JP-8000 as the normal Super Saw."
   }
  ],
  "types": [

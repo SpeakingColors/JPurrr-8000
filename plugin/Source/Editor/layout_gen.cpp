@@ -92,13 +92,13 @@ const Line sound_lines[] = {
   {"PWM",1351.45f,23.03f,189.36f},
   {"DEPTH",1346.82f,32.3f,203.27f},
   {"TYPE",1462.51f,25.26f,84.24f},
-  {"HPF",1470.16f,18.61f,101.75f},
-  {"BPF",1470.16f,18.42f,119.75f},
-  {"LPF",1470.16f,17.84f,137.75f},
-  {"24 DB",1460.81f,28.67f,174.47f},
-  {"CUTOFF",1426.1f,37.61f,194.13f},
-  {"FREQ",1432.42f,24.97f,208.04f},
-  {"RESONANCE",1476.06f,58.66f,203.27f},
+  {"24 DB",1460.81f,28.67f,137.03f},
+  {"SAW HP",1456.63f,37.02f,156.69f},
+  {"SOFT",1464.21f,24.48f,174.2f},
+  {"STEEP",1464.21f,30.51f,192.2f},
+  {"CUTOFF",1426.1f,37.61f,213.08f},
+  {"FREQ",1432.42f,24.97f,226.98f},
+  {"RESONANCE",1476.06f,58.66f,222.21f},
   {"KEY",1576.22f,19.32f,213.84f},
   {"FOLLOW",1565.89f,39.98f,227.75f},
   {"LFO1",1633.71f,22.4f,213.84f},
@@ -318,12 +318,12 @@ const Text sound_texts[] = {
   {"lb_o2c1",{kCond,18.4f,600,0.03f,false},'c',7,0xffe9eef6,{1279.45f,172.8f,54.72f,27.81f},{sound_lines+84,2}},
   {"lb_o2c2",{kCond,18.4f,600,0.03f,false},'c',7,0xffe9eef6,{1335.61f,172.8f,54.72f,27.81f},{sound_lines+86,2}},
   {"",{kCond,18.4f,600,0.03f,false},'c',8,0xff9fb0dc,{1462.51f,67.68f,25.26f,13.91f},{sound_lines+88,1}},
-  {"",{kCond,18.4f,600,0.02f,false},'l',7,0xffe9eef6,{1460.8f,83.03f,28.69f,17.28f},{sound_lines+89,1}},
-  {"",{kCond,18.4f,600,0.02f,false},'l',7,0xffe9eef6,{1460.8f,101.03f,28.69f,17.28f},{sound_lines+90,1}},
-  {"",{kCond,18.4f,600,0.02f,false},'l',7,0xffe9eef6,{1460.8f,119.03f,28.69f,17.28f},{sound_lines+91,1}},
-  {"",{kCond,18.4f,600,0.03f,false},'c',7,0xffe9eef6,{1460.81f,157.9f,28.67f,13.91f},{sound_lines+92,1}},
-  {"lb_fc",{kCond,18.4f,600,0.03f,false},'c',7,0xffe9eef6,{1417.55f,177.57f,54.72f,27.81f},{sound_lines+93,2}},
-  {"lb_fr",{kCond,18.4f,600,0.03f,false},'c',7,0xffe9eef6,{1478.03f,177.57f,54.72f,23.04f},{sound_lines+95,1}},
+  {"",{kCond,18.4f,600,0.03f,false},'c',7,0xffe9eef6,{1460.81f,120.47f,28.67f,13.91f},{sound_lines+89,1}},
+  {"",{kCond,18.4f,600,0.03f,false},'c',8,0xff9fb0dc,{1456.63f,140.13f,37.02f,13.9f},{sound_lines+90,1}},
+  {"",{kCond,18.4f,600,0.02f,false},'l',7,0xffe9eef6,{1454.85f,155.48f,40.59f,17.28f},{sound_lines+91,1}},
+  {"",{kCond,18.4f,600,0.02f,false},'l',7,0xffe9eef6,{1454.85f,173.48f,40.59f,17.28f},{sound_lines+92,1}},
+  {"lb_fc",{kCond,18.4f,600,0.03f,false},'c',7,0xffe9eef6,{1417.55f,196.52f,54.72f,27.81f},{sound_lines+93,2}},
+  {"lb_fr",{kCond,18.4f,600,0.03f,false},'c',7,0xffe9eef6,{1478.03f,196.52f,54.72f,23.04f},{sound_lines+95,1}},
   {"lb_fk",{kCond,18.4f,600,0.03f,false},'c',7,0xffe9eef6,{1558.52f,197.28f,54.72f,27.81f},{sound_lines+96,2}},
   {"lb_fl",{kCond,18.4f,600,0.03f,false},'c',7,0xffe9eef6,{1617.56f,197.28f,54.72f,27.81f},{sound_lines+98,2}},
   {"lb_fe",{kCond,18.4f,600,0.03f,false},'c',7,0xffe9eef6,{1676.6f,197.28f,54.72f,27.81f},{sound_lines+100,2}},
@@ -500,8 +500,8 @@ const Slider sound_sliders[] = {
   {"o1c2",{1053.35f,212.11f,24.48f,63.36f},88,9.5f},
   {"o2c1",{1294.57f,202.05f,24.48f,63.36f},88,9.5f},
   {"o2c2",{1350.73f,202.05f,24.48f,63.36f},88,9.5f},
-  {"fc",{1432.67f,206.82f,24.48f,72.f},100,11.f},
-  {"fr",{1493.15f,202.05f,24.48f,72.f},100,11.f},
+  {"fc",{1432.67f,225.77f,24.48f,72.f},100,11.f},
+  {"fr",{1493.15f,221.f,24.48f,72.f},100,11.f},
   {"fea",{1757.09f,195.35f,24.48f,74.88f},104,11.5f},
   {"fed",{1785.89f,195.35f,24.48f,74.88f},104,11.5f},
   {"fes",{1814.69f,195.35f,24.48f,74.88f},104,11.5f},
@@ -526,7 +526,7 @@ const Switch sound_switches[] = {
   {"o2ext",{1169.62f,67.68f,28.8f,14.4f},false},
   {"o2wide",{1205.62f,67.68f,28.8f,14.4f},false},
   {"o2ss",{1243.25f,67.68f,28.8f,14.4f},false},
-  {"f24",{1460.75f,142.07f,28.8f,14.4f},false},
+  {"f24",{1460.75f,104.63f,28.8f,14.4f},false},
   {"prev",{511.83f,378.f,28.8f,14.4f},false},
   {"player",{561.42f,378.f,28.8f,14.4f},false},
   {"aon",{659.26f,316.08f,28.8f,14.4f},false},
@@ -596,9 +596,8 @@ const Opt sound_optv[] = {
   {2,{1172.54f,150.21f,62.21f,17.28f},{1173.26f,156.33f,5.04f,5.04f}},
   {3,{1172.54f,168.21f,62.21f,17.28f},{1173.26f,174.33f,5.04f,5.04f}},
   {4,{-448.8f,0.f,0.f,0.f},{-448.8f,0.f,0.f,0.f}},
-  {0,{1460.8f,83.03f,28.69f,17.28f},{1461.52f,89.15f,5.04f,5.04f}},
-  {1,{1460.8f,101.03f,28.69f,17.28f},{1461.52f,107.15f,5.04f,5.04f}},
-  {2,{1460.8f,119.03f,28.69f,17.28f},{1461.52f,125.15f,5.04f,5.04f}},
+  {0,{1454.85f,155.48f,40.59f,17.28f},{1455.57f,161.6f,5.04f,5.04f}},
+  {1,{1454.85f,173.48f,40.59f,17.28f},{1455.57f,179.6f,5.04f,5.04f}},
   {0,{1960.55f,83.03f,49.26f,17.28f},{1961.27f,89.15f,5.04f,5.04f}},
   {1,{1960.55f,101.03f,49.26f,17.28f},{1961.27f,107.15f,5.04f,5.04f}},
   {2,{1960.55f,119.03f,49.26f,17.28f},{1961.27f,125.15f,5.04f,5.04f}},
@@ -626,14 +625,15 @@ const Opts sound_opts[] = {
   {"o1sw",{886.14f,96.93f,106.66f,17.28f},{sound_optv+10,3}},
   {"o1w",{898.89f,135.32f,81.16f,125.28f},{sound_optv+13,7}},
   {"o2w",{1172.54f,114.21f,62.21f,71.28f},{sound_optv+20,5}},
-  {"ft",{1460.8f,83.03f,28.69f,53.28f},{sound_optv+25,3}},
-  {"ap",{1960.55f,83.03f,49.26f,53.28f},{sound_optv+28,3}},
-  {"amd",{700.68f,364.05f,65.64f,89.28f},{sound_optv+31,5}},
-  {"arg",{774.97f,364.05f,38.35f,71.28f},{sound_optv+36,4}},
-  {"km",{897.6f,363.83f,44.47f,53.28f},{sound_optv+40,3}},
-  {"ps",{954.64f,377.73f,61.68f,71.28f},{sound_optv+43,4}}
+  {"o1hp",{1454.85f,155.48f,40.59f,35.28f},{sound_optv+25,2}},
+  {"ap",{1960.55f,83.03f,49.26f,53.28f},{sound_optv+27,3}},
+  {"amd",{700.68f,364.05f,65.64f,89.28f},{sound_optv+30,5}},
+  {"arg",{774.97f,364.05f,38.35f,71.28f},{sound_optv+35,4}},
+  {"km",{897.6f,363.83f,44.47f,53.28f},{sound_optv+39,3}},
+  {"ps",{954.64f,377.73f,61.68f,71.28f},{sound_optv+42,4}}
 };
 const Select sound_selects[] = {
+  {"ft","",{1431.59f,83.03f,87.12f,15.84f},{kCond,16.7f,600,0.05f,false},10},
   {"xt","",{1742.3f,430.74f,115.2f,15.84f},{kCond,16.7f,600,0.05f,false},13},
   {"dty","",{1871.9f,430.74f,96.48f,15.84f},{kCond,16.7f,600,0.05f,false},5},
   {"es","",{720.53f,622.08f,70.56f,15.84f},{kCond,16.7f,600,0.05f,false},2},
@@ -694,10 +694,11 @@ const Tip sound_tips[] = {
   {{1195.53f,186.93f,59.45f,50.4f},"OSC 2 fine tune, about -50 to +50 cent. With WIDE on it moves in whole octaves.","o2f"},
   {{1279.45f,172.8f,54.72f,92.61f},"CONTROL 1 of OSC 2. For SQR it is the pulse width.","o2c1"},
   {{1335.61f,172.8f,54.72f,92.61f},"CONTROL 2 of OSC 2. For SQR it is how far LFO 1 moves the pulse width.","o2c2"},
-  {{1460.75f,67.68f,28.8f,68.63f},"Filter type: high pass, band pass or low pass.","ft"},
-  {{1460.75f,142.07f,28.8f,29.75f},"Filter slope: lit is 24 dB per octave, dark is 12 dB per octave.","f24"},
-  {{1417.55f,177.57f,54.72f,101.25f},"Filter cutoff frequency.","fc"},
-  {{1478.03f,177.57f,54.72f,96.48f},"Resonance. At the top the filter rings on its own and gives a sine tone.","fr"},
+  {{1431.59f,67.68f,87.12f,31.19f},"Filter type. HPF, BPF and LPF are the JP-8000 filters. NOTCH cuts and PEAK boosts a band at the cutoff. The others are extras of this plugin: MOOG LADDER (warm, round, the bass thins out with resonance), ACID (3 pole, squelchy), SCREAMER (driven, aggressive), FORMANT (vowels: CUTOFF moves from A to E, I, O, U) and COMB (metallic, CUTOFF sets the pitch). 24 dB acts on HPF, BPF, LPF, NOTCH and PEAK. Exported to the JP-8000 as LPF.","ft"},
+  {{1460.75f,104.63f,28.8f,29.75f},"Filter slope: lit is 24 dB per octave, dark is 12 dB per octave.","f24"},
+  {{1454.85f,140.13f,40.59f,50.63f},"High pass inside the SUPER SAW (OSC 1, and OSC 2 with EXTRA). SOFT is the gentle one of every earlier version. STEEP is a steeper 2 pole high pass at the note pitch, as in published Super Saw research: tighter low end, less rumble from the detuned saws. Exported to the JP-8000 as the normal Super Saw.","o1hp"},
+  {{1417.55f,196.52f,54.72f,101.25f},"Filter cutoff frequency.","fc"},
+  {{1478.03f,196.52f,54.72f,96.48f},"Resonance. Strong near the top, but it eases off on high notes and never screams on its own (MOOG LADDER, ACID and SCREAMER can go further).","fr"},
   {{1558.52f,197.28f,54.72f,63.81f},"How much the cutoff follows the key. +32 keeps the brightness the same over the keyboard.","fk"},
   {{1617.56f,197.28f,54.72f,63.81f},"How much LFO 1 moves the cutoff.","fl"},
   {{1676.6f,197.28f,54.72f,63.81f},"How much the filter envelope moves the cutoff. Negative values invert it.","fe"},
@@ -788,7 +789,7 @@ const HBtn sound_hbtns[] = {
 const Cat sound_cats[] = {
   {{47.52f,119.88f,95.04f,95.04f}}
 };
-const Page sound_page = {1105,931,654.48f,Span<Sec>{sound_secs,15},Span<Text>{sound_texts,198},Span<Knob>{sound_knobs,30},Span<Slider>{sound_sliders,16},Span<Switch>{sound_switches,57},Span<Opts>{sound_opts,12},Span<Select>{sound_selects,6},Span<Canvas>{sound_canvases,10},Span<Tip>{sound_tips,127},Span<HBtn>{sound_hbtns,1},Span<Rect>{nullptr,0},Span<VText>{nullptr,0},Span<Cat>{sound_cats,1},Span<BlockBtn>{nullptr,0},true,{{1089.88f,326.03f,288.f,57.38f},{1098.52f,331.79f,270.72f,22.93f},{1098.52f,354.71f,270.72f,22.93f},{kMono,23.6f,500,0.f,false}}};
+const Page sound_page = {1105,931,654.48f,Span<Sec>{sound_secs,15},Span<Text>{sound_texts,198},Span<Knob>{sound_knobs,30},Span<Slider>{sound_sliders,16},Span<Switch>{sound_switches,57},Span<Opts>{sound_opts,12},Span<Select>{sound_selects,7},Span<Canvas>{sound_canvases,10},Span<Tip>{sound_tips,128},Span<HBtn>{sound_hbtns,1},Span<Rect>{nullptr,0},Span<VText>{nullptr,0},Span<Cat>{sound_cats,1},Span<BlockBtn>{nullptr,0},true,{{1089.88f,326.03f,288.f,57.38f},{1098.52f,331.79f,270.72f,22.93f},{1098.52f,354.71f,270.72f,22.93f},{kMono,23.6f,500,0.f,false}}};
 const Line chain_lines[] = {
   {"CHAIN",42.48f,37.12f,68.88f},
   {"MASTER",108.41f,47.6f,68.88f},
@@ -1571,7 +1572,7 @@ const Line chrome_lines[] = {
   {"OSC 2",1238.88f,46.19f,67.56f},
   {"FILTER",1615.47f,54.57f,67.56f},
   {"AMP",1958.84f,32.53f,67.56f},
-  {"Studio 87 \302\267 JPurrr-8000 v3.13 design mockup",33.12f,237.98f,796.76f},
+  {"Studio 87 \302\267 JPurrr-8000 v3.14 design mockup",33.12f,238.26f,796.76f},
   {"2102 \303\227 796 px \302\267 100%",1960.2f,109.08f,796.76f}
 };
 const Text chrome_texts[] = {
@@ -1593,7 +1594,7 @@ const Text chrome_texts[] = {
   {"",{kCond,23.6f,700,0.14f,false},'c',6,0xfff2a43a,{1238.88f,43.56f,46.19f,20.88f},{chrome_lines+15,1}},
   {"",{kCond,23.6f,700,0.14f,false},'c',6,0xfff2a43a,{1615.47f,43.56f,54.57f,20.88f},{chrome_lines+16,1}},
   {"",{kCond,23.6f,700,0.14f,false},'c',6,0xfff2a43a,{1958.84f,43.56f,32.53f,20.88f},{chrome_lines+17,1}},
-  {"",{kCond,16.7f,500,0.1f,false},'l',8,0xff9fb0dc,{33.12f,779.76f,237.98f,14.4f},{chrome_lines+18,1}},
+  {"",{kCond,16.7f,500,0.1f,false},'l',8,0xff9fb0dc,{33.12f,779.76f,238.26f,14.4f},{chrome_lines+18,1}},
   {"sizeRO",{kCond,16.7f,500,0.1f,false},'l',8,0xff9fb0dc,{1960.2f,779.76f,109.08f,14.4f},{chrome_lines+19,1}}
 };
 const Sec chrome_secs[] = {
@@ -1737,7 +1738,7 @@ const KeyLabel strip_labels[] = {
 }
 const KeyStrip kStrip = {{30.24f,0.f,2041.92f,119.52f},{232.46f,5.76f,1833.22f,108.f},{36.72f,5.76f,187.1f,108.f},36,96,{kCond,16.7f,600,0.06f,false},0xff6b7280,Span<Wheel>{strip_wheels,2},Span<Key>{strip_keys,61},Span<KeyLabel>{strip_labels,6},Span<Text>{strip_texts,8},Span<StripKnob>{strip_knobs,2}};
 namespace {
-const Tip player_tips[] = {{{99.79f,3.6f,77.76f,21.6f},"Play or stop the piece. It plays through the current sound and loops until you stop it.",""},{{186.19f,3.6f,24.48f,21.6f},"Previous piece in the list.",""},{{219.31f,3.6f,716.55f,21.6f},"Piece to play. Click to open the list, grouped by style. The number is the tempo of the piece. Your own MIDI files appear at the end.",""},{{944.49f,3.6f,24.48f,21.6f},"Next piece in the list.",""},{{1048.28f,3.6f,83.71f,21.6f},"Tempo of the loop, 20 to 300 BPM. Click and type, drag up and down, or scroll. Double click goes back to the tempo of the piece.",""},{{1140.63f,7.2f,62.12f,14.4f},"Lock the tempo. On: choosing another piece keeps your BPM. Off: each piece sets its own BPM.",""},{{1220.75f,3.6f,124.21f,21.6f},"Moves the whole piece up or down in semitones, -24 to +24. Click and type, drag up and down, or scroll. Double click resets to 0.",""},{{1362.96f,3.6f,95.12f,21.6f},"Load a MIDI file of your own (.mid). Its notes loop through the sound. The file name and its tempo show as the piece name. Drums on channel 10 are skipped.",""},{{1466.72f,3.6f,82.72f,21.6f},"Save the piece as a .mid file for your DAW, or drag this button into the arranger. It uses the tempo shown and the transpose set here. The file is one loop long.",""},{{1567.44f,4.32f,498.24f,20.16f},"Place in the loop. The long marks are bars, the small marks are the notes of the piece.",""},{{977.61f,3.6f,52.66f,21.6f},"Melody generator. Opens a panel that writes a new uplifting trance melody for you, in the style of the 22 melodies of the list. Choose key, mode and style, then press NEW MELODY.",""}};
+const Tip player_tips[] = {{{99.79f,3.6f,77.76f,21.6f},"Play or stop the piece. It plays through the current sound and loops until you stop it.",""},{{186.19f,3.6f,24.48f,21.6f},"Previous piece in the list.",""},{{219.31f,3.6f,716.55f,21.6f},"Piece to play. Click to open the list, grouped by style. The number is the tempo of the piece. Your own MIDI files appear at the end.",""},{{944.49f,3.6f,24.48f,21.6f},"Next piece in the list.",""},{{1048.28f,3.6f,83.71f,21.6f},"Tempo of the loop, 20 to 300 BPM. Click and type, drag up and down, or scroll. Double click goes back to the tempo of the piece.",""},{{1140.63f,7.2f,62.12f,14.4f},"Lock the tempo. On: choosing another piece keeps your BPM. Off: each piece sets its own BPM.",""},{{1220.75f,3.6f,124.21f,21.6f},"Moves the whole piece up or down in semitones, -24 to +24. Click and type, drag up and down, or scroll. Double click resets to 0.",""},{{1362.96f,3.6f,95.12f,21.6f},"Load a MIDI file of your own (.mid). Its notes loop through the sound. The file name and its tempo show as the piece name. Drums on channel 10 are skipped.",""},{{1466.72f,3.6f,82.72f,21.6f},"Save the piece as a .mid file for your DAW, or drag this button into the arranger. It uses the tempo shown and the transpose set here. The file is one loop long.",""},{{1567.44f,4.32f,498.24f,20.16f},"Place in the loop. The long marks are bars, the small marks are the notes of the piece. Click to open the piano roll with every note of the piece.",""},{{977.61f,3.6f,52.66f,21.6f},"Melody generator. Opens a panel that writes a new uplifting trance melody for you, in the style of the 22 melodies of the list. Choose key, mode and style, then press NEW MELODY.",""}};
 }
 const PlayerGeo kPlayer = {28.8f,48.f,{30.24f,0.f,2041.92f,28.8f},6.f,{kCond,21.3f,700,0.14f,false},{kCond,18.4f,600,0.06f,false},{kCond,16.7f,600,0.12f,false},{kMono,21.3f,500,0.f,false},{kCond,16.7f,600,0.08f,false},{kMono,21.3f,500,0.f,false},{kCond,16.7f,700,0.14f,false},{kMono,18.4f,600,0.f,false},{36.72f,54.43f,26.4f},{99.79f,3.6f,77.76f,21.6f},{117.48f,9.36f,10.08f,10.08f},{117.38f,9.36f,10.08f,10.08f},{133.32f,26.52f,24.48f},{133.22f,26.72f,24.48f},{186.19f,3.6f,24.48f,21.6f},{193.39f,9.36f,10.08f,10.08f},{944.49f,3.6f,24.48f,21.6f},{951.69f,9.36f,10.08f,10.08f},{219.31f,3.6f,716.55f,21.6f},{227.23f,4.32f,527.96f,20.16f},26.32f,{763.83f,7.2f,146.82f,14.4f},24.2f,{919.29f,10.08f,8.64f,8.64f},10.f,{1048.28f,3.6f,83.71f,21.6f},{1075.83f,3.6f,56.16f,21.6f},22.4f,{1048.28f,21.79f,24.2f},{1140.63f,7.2f,62.12f,14.4f},{1140.63f,7.2f,28.8f,14.4f},{1152.51f,11.88f,5.04f,5.04f},{1175.19f,27.56f,24.2f},{1220.75f,3.6f,124.21f,21.6f},{1288.8f,3.6f,56.16f,21.6f},22.4f,{1220.75f,62.29f,24.2f},{1362.96f,3.6f,95.12f,21.6f},{1466.72f,3.6f,82.72f,21.6f},{1370.88f,79.28f,24.48f},{1474.64f,66.88f,24.48f},{977.61f,3.6f,52.66f,21.6f},{985.53f,9.36f,10.08f,10.08f},{1001.37f,20.98f,24.48f},{1567.44f,4.32f,498.24f,20.16f},{1567.44f,4.32f,426.24f,20.16f},{1999.44f,5.4f,66.24f,18.f},{1999.44f,21.92f,23.84f},{2025.68f,39.74f,24.4f},590,26,{{1038.92f,5.76f,0.72f,17.28f},{1211.39f,5.76f,0.72f,17.28f},{1353.6f,5.76f,0.72f,17.28f},{1558.08f,5.76f,0.72f,17.28f}},{547.2f,1.f,6.f,22.32f,12.f,24.48f,22.f,12.f,16.f,{kCond,20.f,700,0.14f,false},{kCond,16.7f,600,0.08f,false},{kBody,21.f,500,0.f,false},{kCond,17.f,600,0.08f,false},6.f,76.f,640.f,240.f,40.f},Span<Tip>{player_tips,11}};
 namespace {
@@ -2135,6 +2136,6 @@ const char* const kParamPages[7][13] = {{nullptr},
   {"xt","dty","bu","bd","mba","ud","es","pg","ets","etd","gpre",nullptr},
   {"loc","msy","did","rxe","pcc","rkc","thr","txe","txm","tpc",nullptr},
   {"lcc","mtu","pum","ptq","mrs",nullptr}};
-const char* const kScope[] = {"l1w","l1r","l1f","l1s","ring","ob","ox","ol","od","pa","pdd","pd","o1sw","o1w","o1c1","o1c2","sync","o2ext","o2wide","o2ss","o2w","o2r","o2f","o2c1","o2c2","ft","f24","fc","fr","fk","fl","fe","fea","fed","fes","fer","al","ap","av","aea","aed","aes","aer","m2r","m2d","m2s","pon","pt","vel","osm","osp","ksm","ksp","rba","va","bu","bd","rrel","rhold","tb","tt","xl","dt","dfb","dl","vsend","xt","dty","vol","prev","player","aon","ahold","arec","arom","atp","amd","arg","mc1","mc2","km","ps","bb1","bb2","bb3","bb4","bb5","bb6","bb7","bb8","nb1","nb2","nb3","nb4","nb5","nb6","nb7","nb8","pp","shift","exit","write","edit","dec","inc","gdn","gup","mono","leg","uni","ud","vc","es","pg","vmon","vmc1","vmc2","eil","eiv","erf","vas","oas","gon","gdep","gsm","gdc","gsw","grate","gpt","gpre","qon","qtg","qap","qgn","qdon","qdv","qdx","qdf","qdm","qlon","qhp","qlm","qeon","qmp","qsh","qai","qtn","qta","qts","qrn","qrf","qrd","qcn","qcr","qct","qca","qcm","qwn","qwm","qwa","qpn","qpr","qpd","qoon","qomd","qopr","qogn","qomx","qvon","qvd","qvt","qvl","qvm","qvh","qko","qlk","qka","qll","qlc","qlr","qla","qmon","qmmx","qmx1","qmx2","qmx3","qm1o","qm1u","qm1s","qm1t","qm1r","qm1a","qm1l","qm1b","qm1x","qm1y","qm1z","qm2o","qm2u","qm2s","qm2t","qm2r","qm2a","qm2l","qm2b","qm2x","qm2y","qm2z","qm3o","qm3u","qm3s","qm3t","qm3r","qm3a","qm3l","qm3b","qm3x","qm3y","qm3z","qm4o","qm4u","qm4s","qm4t","qm4r","qm4a","qm4l","qm4b","qm4x","qm4y","qm4z"};
-const int kNumScope = 230;
+const char* const kScope[] = {"l1w","l1r","l1f","l1s","ring","ob","ox","ol","od","pa","pdd","pd","o1sw","o1w","o1c1","o1c2","sync","o2ext","o2wide","o2ss","o2w","o2r","o2f","o2c1","o2c2","ft","f24","o1hp","fc","fr","fk","fl","fe","fea","fed","fes","fer","al","ap","av","aea","aed","aes","aer","m2r","m2d","m2s","pon","pt","vel","osm","osp","ksm","ksp","rba","va","bu","bd","rrel","rhold","tb","tt","xl","dt","dfb","dl","vsend","xt","dty","vol","prev","player","aon","ahold","arec","arom","atp","amd","arg","mc1","mc2","km","ps","bb1","bb2","bb3","bb4","bb5","bb6","bb7","bb8","nb1","nb2","nb3","nb4","nb5","nb6","nb7","nb8","pp","shift","exit","write","edit","dec","inc","gdn","gup","mono","leg","uni","ud","vc","es","pg","vmon","vmc1","vmc2","eil","eiv","erf","vas","oas","gon","gdep","gsm","gdc","gsw","grate","gpt","gpre","qon","qtg","qap","qgn","qdon","qdv","qdx","qdf","qdm","qlon","qhp","qlm","qeon","qmp","qsh","qai","qtn","qta","qts","qrn","qrf","qrd","qcn","qcr","qct","qca","qcm","qwn","qwm","qwa","qpn","qpr","qpd","qoon","qomd","qopr","qogn","qomx","qvon","qvd","qvt","qvl","qvm","qvh","qko","qlk","qka","qll","qlc","qlr","qla","qmon","qmmx","qmx1","qmx2","qmx3","qm1o","qm1u","qm1s","qm1t","qm1r","qm1a","qm1l","qm1b","qm1x","qm1y","qm1z","qm2o","qm2u","qm2s","qm2t","qm2r","qm2a","qm2l","qm2b","qm2x","qm2y","qm2z","qm3o","qm3u","qm3s","qm3t","qm3r","qm3a","qm3l","qm3b","qm3x","qm3y","qm3z","qm4o","qm4u","qm4s","qm4t","qm4r","qm4a","qm4l","qm4b","qm4x","qm4y","qm4z"};
+const int kNumScope = 231;
 }

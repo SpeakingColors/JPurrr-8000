@@ -159,13 +159,53 @@ struct Env {
 };
 
 // ---------- voice filter ----------
-// 24 dB: four pole zero delay feedback ladder with a soft saturated input, self oscillates at k >= 4.
-// 12 dB: two pole state variable filter (Cytomic style TPT), saturated input and bandpass state, self oscillates at k <= 0.
-// types: 0 HPF, 1 BPF, 2 LPF. g = tan(pi fc / fs).
+// Types (param ft): 0 HPF, 1 BPF, 2 LPF (the JP-8000 filters), 3 NOTCH, 4 PEAK, then the extras of this plugin:
+// 5 MOOG LADDER, 6 ACID, 7 SCREAMER, 8 FORMANT, 9 COMB. Own designs from textbook math; none is a copy of another product.
+// 24 dB (types 0..4): four pole zero delay feedback ladder with a soft saturated input.
+// 12 dB (types 0..4): two pole state variable filter (Cytomic style TPT), saturated input and bandpass state.
+// g = tan(pi fc / fs), k = feedback from the mapping functions below.
+enum FilterType : int { kHPF = 0, kBPF, kLPF, kNotch, kPeak, kMoog, kAcid, kScreamer, kFormant, kComb, kFilterTypes };
+inline bool filterUsesSlope(int t) { return t <= kPeak; }
+
 struct VoiceFilter {
     double s0 = 0, s1 = 0, s2 = 0, s3 = 0;
-    void reset() { s0 = s1 = s2 = s3 = 0; }
+    // FORMANT: three band pass filters (states, coefficients and levels set per control block by setFormant)
+    double fz[6] = {}, fa1[3] = {}, fa2[3] = {}, fa3[3] = {}, fk[3] = {}, fAmp[3] = {};
+    // COMB: delay line (length set per control block by setComb, glided per sample)
+    static constexpr int kCombLen = 8192;
+    float comb[kCombLen] = {};
+    int cw = 0;
+    double cLen = 100.0, cLenStep = 0.0, cFb = 0.0, cDamp = 0.0;
+    void reset() {
+        s0 = s1 = s2 = s3 = 0;
+        for (double& z : fz) z = 0;
+        for (float& c : comb) c = 0.f;
+        cw = 0; cDamp = 0;
+    }
+    // Vowel formants (F1, F2, F3 in Hz, textbook averages for an adult voice) A E I O U.
+    void setFormant(double hz, double r01, double fs, int nSamples) {
+        static const double F[5][3] = { { 730, 1090, 2440 }, { 530, 1840, 2480 }, { 270, 2290, 3010 }, { 570, 840, 2410 }, { 300, 870, 2240 } };
+        const double pos = std::min(1.0, std::max(0.0, (std::log2(std::max(20.0, hz)) - 7.2) / (12.6 - 7.2))) * 4.0;   // 150 Hz .. 6 kHz -> A .. U
+        const int i0 = std::min(3, (int) pos); const double t = pos - i0;
+        const double kq = 0.30 - 0.22 * r01;                        // more resonance = narrower formants
+        static const double amp[3] = { 1.0, 0.63, 0.40 };
+        for (int b = 0; b < 3; ++b) {
+            const double f = F[i0][b] + (F[i0 + 1][b] - F[i0][b]) * t;
+            const double g = std::tan(3.14159265358979 * std::min(f, 0.45 * fs) / fs);
+            const double k = kq * (b == 0 ? 1.4 : 1.0);
+            fk[b] = k; fa1[b] = 1.0 / (1.0 + g * (g + k)); fa2[b] = g * fa1[b]; fa3[b] = g * fa2[b];
+            fAmp[b] = amp[b] * k * 2.2;                             // band pass level evened out over Q
+        }
+        (void) nSamples;
+    }
+    void setComb(double hz, double r01, double fs, int nSamples) {
+        const double target = std::min((double) kCombLen - 4.0, std::max(2.0, fs / std::max(20.0, hz)));
+        cLenStep = nSamples > 0 ? (target - cLen) / nSamples : 0.0;
+        if (std::fabs(target - cLen) > 0.5 * cLen) { cLen = target; cLenStep = 0.0; }   // big jumps (new note) land at once
+        cFb = 0.93 * std::pow(r01, 0.6);                             // never 1: no endless ring
+    }
     inline float process(float in, double g, double k, int type, bool pole24) {
+        if (type >= kMoog) return processExtra(in, g, k, type);
         if (pole24) {
             const double G = g / (1.0 + g), G2 = G * G, G3 = G2 * G, G4 = G2 * G2, om = 1.0 - G;
             const double sigma = G3 * (s0 * om) + G2 * (s1 * om) + G * (s2 * om) + s3 * om;
@@ -175,10 +215,16 @@ struct VoiceFilter {
             const double v2 = (y1 - s1) * G, y2 = v2 + s1; s1 = y2 + v2;
             const double v3 = (y2 - s2) * G, y3 = v3 + s2; s2 = y3 + v3;
             const double v4 = (y3 - s3) * G, y4 = v4 + s3; s3 = y4 + v4;
+            if (type >= kNotch) {
+                // Band pass scaled to exactly unity at the cutoff (the feedback lifts it by 1 / (1 - k/4)), then taken from or
+                // added to the dry input: NOTCH is a zero at the cutoff, PEAK a boost of +6 dB (no resonance) to about +12 dB.
+                const double bpN = 4.0 * (y2 - 2.0 * y3 + y4) * (1.0 - 0.25 * k);
+                return (float) (type == kNotch ? (double) in - bpN : (double) in + bpN * (1.0 + 0.6 * k));
+            }
             const double comp = 1.0 + 0.12 * k;
             double out;
-            if (type == 2) out = y4;
-            else if (type == 0) out = x - 4.0 * y1 + 6.0 * y2 - 4.0 * y3 + y4;
+            if (type == kLPF) out = y4;
+            else if (type == kHPF) out = x - 4.0 * y1 + 6.0 * y2 - 4.0 * y3 + y4;
             else out = 4.0 * (y2 - 2.0 * y3 + y4);
             return (float) (out * comp);
         }
@@ -190,23 +236,106 @@ struct VoiceFilter {
         s0 = satD(2.0 * v1 - s0);
         s1 = 2.0 * v2 - s1;
         double out;
-        if (type == 2) out = v2;
-        else if (type == 0) out = v0 - k * v1 - v2;
-        else out = v1 * (0.5 + 0.5 * k);
+        if (type == kLPF) out = v2;
+        else if (type == kHPF) out = v0 - k * v1 - v2;
+        else if (type == kBPF) out = v1 * (0.5 + 0.5 * k);
+        else if (type == kNotch) out = v0 - k * v1;                                         // k v1 is the unity band pass
+        else out = v0 + k * v1 * (1.0 + 0.6 * (2.0 - k));                                   // PEAK: +6 dB, up to about +10 dB with resonance
         return (float) out;
+    }
+    inline float processExtra(float in, double g, double k, int type) {
+        if (type == kMoog) {
+            // Transistor ladder flavour: four one pole stages with a soft curve on every stage input, feedback from the
+            // linear zero delay estimate. No bass make up, so the low end thins out with resonance like the classic.
+            const double G = g / (1.0 + g), G2 = G * G, G3 = G2 * G, G4 = G2 * G2, om = 1.0 - G;
+            const double sigma = G3 * (s0 * om) + G2 * (s1 * om) + G * (s2 * om) + s3 * om;
+            const double u = satD((1.2 * (double) in - k * sigma) / (1.0 + k * G4));
+            const double v1 = (u - s0) * G, y1 = v1 + s0; s0 = y1 + v1;
+            const double v2 = (satD(y1) - s1) * G, y2 = v2 + s1; s1 = y2 + v2;
+            const double v3 = (satD(y2) - s2) * G, y3 = v3 + s2; s2 = y3 + v3;
+            const double v4 = (satD(y3) - s3) * G, y4 = v4 + s3; s3 = y4 + v4;
+            return (float) (y4 * (1.0 + 0.3 * k) / 1.2);
+        }
+        if (type == kAcid) {
+            // Three pole (18 dB) zero delay loop, squelchy resonance, saturated input, no bass make up.
+            const double G = g / (1.0 + g), G2 = G * G, G3 = G2 * G, om = 1.0 - G;
+            const double sigma = G2 * (s0 * om) + G * (s1 * om) + s2 * om;
+            const double x = satD(((double) in - k * sigma) / (1.0 + k * G3));
+            const double v1 = (x - s0) * G, y1 = v1 + s0; s0 = y1 + v1;
+            const double v2 = (y1 - s1) * G, y2 = v2 + s1; s1 = y2 + v2;
+            const double v3 = (y2 - s2) * G, y3 = v3 + s2; s2 = y3 + v3;
+            return (float) (y3 * (1.0 + 0.08 * k));
+        }
+        if (type == kScreamer) {
+            // Driven two pole low pass with a hard saturated resonance path and some band pass edge on top.
+            const double a1 = 1.0 / (1.0 + g * (g + k)), a2 = g * a1, a3 = g * a2;
+            const double v0 = satD(2.4 * (double) in);
+            const double v3 = v0 - s1;
+            const double v1 = a1 * s0 + a2 * v3;
+            const double v2 = s1 + a2 * s0 + a3 * v3;
+            s0 = satD(2.6 * (2.0 * v1 - s0)) / 2.6;
+            s1 = 2.0 * v2 - s1;
+            return (float) (satD(1.4 * (v2 + 0.5 * k * v1)) * 0.62);
+        }
+        if (type == kFormant) {
+            const double x = satD((double) in);
+            double out = 0;
+            for (int b = 0; b < 3; ++b) {
+                double& z0 = fz[2 * b]; double& z1 = fz[2 * b + 1];
+                const double v3 = x - z1, v1 = fa1[b] * z0 + fa2[b] * v3, v2 = z1 + fa2[b] * z0 + fa3[b] * v3;
+                z0 = 2.0 * v1 - z0; z1 = 2.0 * v2 - z1;
+                out += fAmp[b] * v1;
+            }
+            return (float) out;
+        }
+        // COMB: feedback comb with a damped loop, the delay is one period of the cutoff frequency.
+        cLen += cLenStep;
+        const double rp = cw - cLen;
+        double rpos = rp < 0 ? rp + kCombLen : rp;
+        const int i0 = (int) rpos; const double fr = rpos - i0;
+        const float d0 = comb[i0 & (kCombLen - 1)], d1 = comb[(i0 + 1) & (kCombLen - 1)];
+        const double del = d0 + (d1 - d0) * fr;
+        cDamp += 0.55 * (del - cDamp);
+        const double y = satD((double) in + cFb * cDamp);
+        comb[cw] = (float) y;
+        cw = (cw + 1) & (kCombLen - 1);
+        (void) g; (void) k;
+        return (float) (y * (1.0 - 0.55 * cFb));
     }
     // Reset when the state ever leaves a sane range (never expected; keeps NaN out for good).
     inline void guard() {
-        if (!(std::fabs(s0) < 1e4 && std::fabs(s1) < 1e4 && std::fabs(s2) < 1e4 && std::fabs(s3) < 1e4)) reset();
+        bool bad = !(std::fabs(s0) < 1e4 && std::fabs(s1) < 1e4 && std::fabs(s2) < 1e4 && std::fabs(s3) < 1e4);
+        for (double z : fz) bad = bad || !(std::fabs(z) < 1e4);
+        if (bad) { s0 = s1 = s2 = s3 = 0; for (double& z : fz) z = 0; }
     }
 };
 
 // Filter resonance mapping (resonance knob 0..127 -> feedback). Own law, unverified against hardware.
-inline double ladderK(double r01) { return 4.6 * std::pow(r01, 1.8); }       // self oscillation (k >= 4) from about 0.93
+// Up to about 85 % of the knob the JP feel of earlier versions is kept; the top is softened so the filter rings but never
+// screams on its own (owner rule: a Super Saw synth, not an acid synth). ACID, SCREAMER and MOOG keep more.
+inline double softCap(double k, double knee, double cap) {   // k below knee unchanged, then a smooth approach to cap
+    if (k <= knee) return k;
+    const double w = cap - knee;
+    return knee + w * (1.0 - std::exp(-(k - knee) / w));
+}
+inline double ladderK(double r01) { return softCap(4.6 * std::pow(r01, 1.8), 3.0, 3.75); }   // was self oscillation from about 0.93
 inline double svfK(double r01) {
-    double k = 2.0 * std::pow(1.0 - r01, 1.3);
-    const double t = std::min(1.0, std::max(0.0, (r01 - 0.93) / 0.07));
-    return k - 0.05 * t * t * (3.0 - 2.0 * t);                                // slightly negative at the top: sustained ring
+    const double k = 2.0 * std::pow(1.0 - r01, 1.3);
+    return k + 0.16 * std::exp(-k / 0.07);                                        // floor about 0.16 (was slightly negative: endless ring)
+}
+inline double filterK(int type, bool pole24, double r01) {
+    switch (type) {
+        case kMoog:     return softCap(4.6 * std::pow(r01, 1.8), 3.4, 4.15);      // rings longest, but the stage curves keep it from ringing on its own
+        case kAcid:     return softCap(8.6 * std::pow(r01, 1.4), 6.6, 7.8);       // 3 poles ring at k = 8
+        case kScreamer: return std::max(0.07, 2.0 * std::pow(1.0 - r01, 1.6));
+        case kFormant: case kComb: return 0.0;                                    // these use the resonance inside setFormant / setComb
+        default:        return pole24 ? ladderK(r01) : svfK(r01);
+    }
+}
+// High notes and high cutoffs: resonance eases off above 3 kHz (less whistle on high notes with key follow).
+inline double highTame(double hz) {
+    const double t = std::min(1.0, std::max(0.0, (std::log2(std::max(1.0, hz)) - 11.55) / (13.3 - 11.55)));   // 3 kHz .. 10 kHz
+    return 1.0 - 0.3 * t * t * (3.0 - 2.0 * t);
 }
 
 // ---------- scale helpers ----------

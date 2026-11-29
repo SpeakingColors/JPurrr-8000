@@ -166,7 +166,11 @@ FEEDBACK OSC is mono only: it forces MONO or LEGATO and cannot be used with UNIS
 
 ## Filter
 
-TYPE: HPF, BPF or LPF. The 24 dB button switches between 12 and 24 dB per octave. CUTOFF FREQ, RESONANCE (at the top the filter rings and gives a sine tone) and KEY FOLLOW (+32 keeps the brightness equal over the keyboard). LFO1 DEPTH and ENV DEPTH move the cutoff; a negative ENV DEPTH inverts the envelope. The filter envelope has A, D, S and R.
+TYPE (a drop down menu): HPF, BPF and LPF are the JP-8000 filters. NOTCH cuts a band at the cutoff and PEAK boosts one. The extras of this plugin: MOOG LADDER (warm and round, the bass thins out as you add resonance), ACID (3 pole, squelchy), SCREAMER (driven and aggressive), FORMANT (vowels: CUTOFF FREQ moves from A to E, I, O and U, RESONANCE makes them sharper) and COMB (metallic, CUTOFF FREQ sets its pitch, RESONANCE its ring). The 24 dB button switches between 12 and 24 dB per octave for HPF, BPF, LPF, NOTCH and PEAK. When you export to a JP-8000 or JP-8080 the extra types are written as LPF, with a note.
+
+SAW HP: the high pass inside the SUPER SAW. SOFT is the gentle one of every earlier version (default). STEEP is a steeper 2 pole high pass at the note pitch: a tighter low end with less rumble from the detuned saws.
+
+CUTOFF FREQ, RESONANCE (strong near the top, but it eases off on high notes and never screams on its own, so it keeps the JP feel of a Super Saw synth; MOOG LADDER, ACID and SCREAMER go further) and KEY FOLLOW (+32 keeps the brightness equal over the keyboard). LFO1 DEPTH and ENV DEPTH move the cutoff; a negative ENV DEPTH inverts the envelope. The filter envelope has A, D, S and R.
 
 ## Amp
 

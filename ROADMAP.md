@@ -48,6 +48,11 @@ Rough order. Nothing here is promised for a date.
 - Fixed the docs: the PLAYER switch is in the VOLUME box next to PREVIEW, not in the CONTROLLER box.
 
 ## Done in 0.3.4
+- Filter TYPE is now a drop down menu with 10 types: HPF, BPF, LPF (JP-8000), NOTCH, PEAK, and the extras MOOG LADDER, ACID, SCREAMER, FORMANT, COMB. Exported to the JP-8000 as LPF with a note. Mockup v3.15 has the same menu and preview sound (Web Audio approximations).
+- SAW HP: SOFT (one pole at 0.8 x pitch, every earlier sound) or STEEP (2 pole Butterworth at the pitch, Szabo). Both Super Saw stacks.
+- Resonance: unchanged up to about 80 % of the knob; the top is softened so HPF, BPF, LPF, NOTCH and PEAK never ring on their own, and it eases off above 3 kHz cutoff (less whistle on high notes). Factory sounds with the resonance near the top ring a little less than before.
+- Built-in player: new group "Trance, hands up and hardcore leads" (18 hooks from the Studio 87 grid notes); sharps enforced in every piece name.
+- Release: the macOS disk image step retries when the runner says "Resource busy".
 - SW 2 and SW 3 now differ in more than brightness: SW 2 is tighter and punchier (15% narrower detune, stronger centre saw, -3 dB low shelf at 160 Hz); SW 3 is fatter and heavier (15% wider detune, +4 dB low shelf at 130 Hz, 1.5x saturation drive). SW 1 is unchanged. Mockup preview has the same changes.
 - Melody generator and the 22 piece names show only sharps (C#, D#, F#, G#, A#), no flats, in the plugin and the mockup.
 - The mockup page is clean for the GitHub website (no description texts) and fits the window to the page width on load.

@@ -618,9 +618,10 @@ const osc2=sec('OSC 2',0,330,
   <div class="row" style="gap:12px">${K('o2r','RANGE',-24,24,0,'OSC 2 pitch in semitones against OSC 1 (-24 to +24).',{fmt:v=>sg(v)+' st'})}${K('o2f','FINE / WIDE',-64,63,0,'OSC 2 fine tune, about -50 to +50 cent. With WIDE on it moves in whole octaves.',{fmt:v=>sg(Math.round(v*50/64))+' ct'})}</div>
   </div>
   <div class="col">${CV('cv_o2',104,140)}<div class="row" style="gap:2px">${SL('o2c1','PULSE WIDTH',0,127,64,'CONTROL 1 of OSC 2. For SQR it is the pulse width.')}${SL('o2c2','PWM DEPTH',0,127,0,'CONTROL 2 of OSC 2. For SQR it is how far LFO 1 moves the pulse width.')}</div></div></div>`);
+const FT_TYPES=['HPF','BPF','LPF','NOTCH','PEAK','MOOG LADDER','ACID','SCREAMER','FORMANT','COMB'];
 const flt=sec('FILTER',0,330,
- `<div class="cols" style="gap:18px;align-items:flex-start;justify-content:space-between"><div class="col" style="gap:8px">${O('ft','TYPE',['HPF','BPF','LPF'],2,'Filter type: high pass, band pass or low pass.')}${T('f24','24 dB',1,'Filter slope: lit is 24 dB per octave, dark is 12 dB per octave.')}
-   <div class="row" style="gap:8px">${SL('fc','CUTOFF FREQ',0,127,92,'Filter cutoff frequency.',{h:100})}${SL('fr','RESONANCE',0,127,24,'Resonance. At the top the filter rings on its own and gives a sine tone.',{h:100})}</div></div>
+ `<div class="cols" style="gap:18px;align-items:flex-start;justify-content:space-between"><div class="col" style="gap:8px">${D('ft','TYPE',FT_TYPES,2,'Filter type. HPF, BPF and LPF are the JP-8000 filters. NOTCH cuts and PEAK boosts a band at the cutoff. The others are extras of this plugin: MOOG LADDER (warm, round, the bass thins out with resonance), ACID (3 pole, squelchy), SCREAMER (driven, aggressive), FORMANT (vowels: CUTOFF moves from A to E, I, O, U) and COMB (metallic, CUTOFF sets the pitch). 24 dB acts on HPF, BPF, LPF, NOTCH and PEAK. Exported to the JP-8000 as LPF.')}${T('f24','24 dB',1,'Filter slope: lit is 24 dB per octave, dark is 12 dB per octave.')}${O('o1hp','SAW HP',['SOFT','STEEP'],0,'High pass inside the SUPER SAW (OSC 1, and OSC 2 with EXTRA). SOFT is the gentle one of every earlier version. STEEP is a steeper 2 pole high pass at the note pitch, as in published Super Saw research: tighter low end, less rumble from the detuned saws. Exported to the JP-8000 as the normal Super Saw.','')}
+   <div class="row" style="gap:8px">${SL('fc','CUTOFF FREQ',0,127,92,'Filter cutoff frequency.',{h:100})}${SL('fr','RESONANCE',0,127,24,'Resonance. Strong near the top, but it eases off on high notes and never screams on its own (MOOG LADDER, ACID and SCREAMER can go further).',{h:100})}</div></div>
   <div class="col" style="gap:10px">${CV('cv_f',200,168)}<div class="row" style="gap:6px">${K('fk','KEY FOLLOW',-64,63,32,'How much the cutoff follows the key. +32 keeps the brightness the same over the keyboard.')}${K('fl','LFO1 DEPTH',-64,63,0,'How much LFO 1 moves the cutoff.')}${K('fe','ENV DEPTH',-64,63,28,'How much the filter envelope moves the cutoff. Negative values invert it.')}</div></div>
   <div class="col" style="gap:10px">${CV('cv_fe',150,138)}<div class="row" style="gap:6px;margin-top:6px">${SL('fea','A',0,127,2,'Filter envelope attack time.',{h:104})}${SL('fed','D',0,127,60,'Filter envelope decay time.',{h:104})}${SL('fes','S',0,127,50,'Filter envelope sustain level.',{h:104})}${SL('fer','R',0,127,40,'Filter envelope release time.',{h:104})}</div></div></div>`);
 const amp=sec('AMP',0,330,
@@ -914,11 +915,16 @@ const D3={
    x.fillStyle=CC.txt;x.font='15.5px "JetBrains Mono",monospace';x.textAlign='center';x.fillText('-250',14,h-3);x.fillText('0',w/2,h-3);x.fillText('+250 ct',w-20,h-3);return;}
   shapeView(x,w,h,(ph)=>o2Wave(wv,ph,0,0),wv===0?P.o2c1.v/127:null,wv===0?P.o2c2.v/127:0);
   x.fillStyle=CC.txt;x.font='15.5px "JetBrains Mono",monospace';x.textAlign='left';x.fillText(O2L[wv][0]+' '+P['o2c1'].v+' · '+O2L[wv][1]+' '+P['o2c2'].v,3,h-3);},
- cv_f(){const c=cx('cv_f');if(!c)return;const {x,w,h}=c;const type=P.ft.v,steep=P.f24.v;const fc=20*Math.pow(1000,P.fc.v/127);const Q0=.6+P.fr.v/127*(P.fr.v>110?14:7);
+ cv_f(){const c=cx('cv_f');if(!c)return;const {x,w,h}=c;const type=P.ft.v,steep=P.f24.v;const fc=20*Math.pow(1000,P.fc.v/127);const r01=P.fr.v/127,Q0=.6+Math.pow(r01,1.3)*(type===6?16:type===5?10:type===7?12:7.5);
   x.strokeStyle=CC.grid;x.lineWidth=1;[100,1000,10000].forEach(f=>{const px=Math.log(f/20)/Math.log(1000)*w;x.beginPath();x.moveTo(px+.5,0);x.lineTo(px+.5,h);x.stroke();});
   [-12,-24].forEach(db=>{const py=h*.35-db/24*h*.55;x.beginPath();x.moveTo(0,py+.5);x.lineTo(w,py+.5);x.stroke();});
-  const H1=(f,Q)=>{const r=f/fc;const den=Math.hypot(1-r*r,r/Q);return type===2?1/den:type===0?r*r/den:(r/Q)/den;};
-  x.beginPath();for(let i=0;i<=w;i++){const f=20*Math.pow(1000,i/w);let m=H1(f,Q0);if(steep)m*=H1(f,.707+(Q0-.707)*.5);const db=20*Math.log10(Math.max(m,1e-4));const py=clamp(h*.35-db/24*h*.55,2,h-2);if(i===0)x.moveTo(i,py);else x.lineTo(i,py);}
+  const FV=[[730,1090,2440],[530,1840,2480],[270,2290,3010],[570,840,2410],[300,870,2240]],fpos=clamp((Math.log2(fc)-7.2)/(12.6-7.2),0,1)*4,fi=Math.min(3,Math.floor(fpos)),ft_=fpos-fi;
+  const H1=(f,Q)=>{const r=f/fc;const den=Math.hypot(1-r*r,r/Q);
+   if(type===0)return r*r/den;if(type===1)return (r/Q)/den;if(type===3)return Math.abs(1-r*r)/den;if(type===4)return Math.hypot(1-r*r,(r/Q)*(2+r01*2))/den;
+   if(type===8){let m=0;[1,.63,.4].forEach((a,b)=>{const F=FV[fi][b]+(FV[fi+1][b]-FV[fi][b])*ft_,q=(b===0?3:5)+r01*9,rr=f/F;m+=a*(rr/q)/Math.hypot(1-rr*rr,rr/q);});return m;}
+   if(type===9){const fb=.93*Math.pow(r01,.6),ph=2*Math.PI*f/fc;return (1-.55*fb)/Math.hypot(1-fb*Math.cos(ph),fb*Math.sin(ph));}
+   return 1/den;};
+  x.beginPath();for(let i=0;i<=w;i++){const f=20*Math.pow(1000,i/w);let m=H1(f,Q0);if((steep&&type<=4&&type!==4)||type===5||type===6)m*=(type===6?Math.sqrt(H1(f,.5)):H1(f,.707+(Q0-.707)*.5));const db=20*Math.log10(Math.max(m,1e-4));const py=clamp(h*.35-db/24*h*.55,2,h-2);if(i===0)x.moveTo(i,py);else x.lineTo(i,py);}
   x.strokeStyle=CC.line;x.lineWidth=1.8;x.stroke();x.lineTo(w,h);x.lineTo(0,h);x.fillStyle=CC.fill;x.fill();
   const cxp=Math.log(fc/20)/Math.log(1000)*w;x.strokeStyle=CC.acc;x.setLineDash([3,3]);x.beginPath();x.moveTo(cxp,0);x.lineTo(cxp,h);x.stroke();x.setLineDash([]);
   x.fillStyle=CC.txt;x.font='15.5px "JetBrains Mono",monospace';x.textAlign='left';x.fillText(fc<1000?Math.round(fc)+' Hz':(fc/1000).toFixed(1)+' k',3,10);x.textAlign='right';x.fillText('approx. curve',w-3,h-3);},
@@ -1182,6 +1188,8 @@ function noteOn(n,vel){ensureAudio();if(!ctx||!S.sound)return;if(ctx.state==='su
  const w1=P.o1w.v;
  if(w1===0){const m=P.o1c2.v/127,d=P.o1c1.v/127,swt=P.o1sw?P.o1sw.v:0,detSc=swt===1?.85:swt===2?1.15:1,ctrSc=swt===1?1.25:1,cr=curveD(d)*detSc;const K7=[-0.11002313,-0.06288439,-0.01952356,0,0.01991221,0.06216538,0.10745242];
   const sw=P.o1sw?P.o1sw.v:0;let dst=o1;
+  /* SAW HP: SOFT about a one pole at 0.8 x pitch, STEEP a 2 pole Butterworth at the pitch (as in the plugin) */
+  {const hp=ctx.createBiquadFilter();hp.type='highpass';const st=P.o1hp&&P.o1hp.v===1;hp.frequency.value=st?f0:f0*.8;hp.Q.value=st?.7071:.5;hp.connect(o1);dst=hp;}
   if(sw>0){/* SW 2 (JE-8086 voicing, tighter): +12 dB high shelf at 10 kHz, 15% narrower detune, stronger centre saw, -3 dB low shelf at 160 Hz. SW 3 (thick, heavier): plus the tilt +12.5 dB shelf at 1.5 kHz, 15% wider detune, +4 dB low shelf at 130 Hz, 1.5x saturation drive. Level trims 0.98 and 0.66, as in the plugin. */
    o1.disconnect();const sh=(fr,gn)=>{const x=ctx.createBiquadFilter();x.type='highshelf';x.frequency.value=fr;x.gain.value=gn;return x;};
    const a=sh(10000,12);o1.connect(a);let last=a;if(sw===2){const b2=sh(1500,12.5);a.connect(b2);last=b2;}
@@ -1193,11 +1201,17 @@ function noteOn(n,vel){ensureAudio();if(!ctx||!S.sound)return;if(ctx.state==='su
  const w2=P.o2w.v;const semi=P.o2wide.v?P.o2r.v*12/ 24*4:P.o2r.v,cents=P.o2wide.v?0:P.o2f.v*50/64;
  if(w2===3){const nb=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const dd=nb.getChannelData(0);for(let i=0;i<dd.length;i++)dd[i]=Math.random()*2-1;const s=ctx.createBufferSource();s.buffer=nb;s.loop=true;const gg=ctx.createGain();gg.gain.value=.3;s.connect(gg);gg.connect(o2);s.start(t);oscs.push(s);}
  else if(w2===4){const m=P.o2c2.v/127,d=P.o2c1.v/127,cr=curveD(d),fb=f0*Math.pow(2,semi/12);
-  K7.forEach((k,i)=>{const gcn=-0.55366*m+0.99785,gsd=-0.73764*m*m+1.2841*m+0.044372;mk('sawtooth',fb,cents+1200*Math.log2(1+k*cr),o2,(i===3?gcn:gsd)*.22,P.od.v<2);});}
+  const hp2=ctx.createBiquadFilter();hp2.type='highpass';const st2=P.o1hp&&P.o1hp.v===1;hp2.frequency.value=st2?fb:fb*.8;hp2.Q.value=st2?.7071:.5;hp2.connect(o2);
+  K7.forEach((k,i)=>{const gcn=-0.55366*m+0.99785,gsd=-0.73764*m*m+1.2841*m+0.044372;mk('sawtooth',fb,cents+1200*Math.log2(1+k*cr),hp2,(i===3?gcn:gsd)*.22,P.od.v<2);});}
  else mk(w2===0?'square':w2===1?'sawtooth':'triangle',f0*Math.pow(2,semi/12),cents,o2,.5,P.od.v<2);
- const ft=P.ft.v;const fl1=ctx.createBiquadFilter(),fl2=ctx.createBiquadFilter();fl1.type=ft===2?'lowpass':ft===0?'highpass':'bandpass';fl2.type=P.f24.v?fl1.type:'allpass';
+ const ft=P.ft.v,s24=!!P.f24.v;const fl1=ctx.createBiquadFilter(),fl2=ctx.createBiquadFilter();
+ /* Filter types (plugin: VoiceFilter). The preview uses Web Audio biquads, so the extras are close approximations. */
+ const T1=['highpass','bandpass','lowpass','notch','peaking','lowpass','lowpass','lowpass','allpass','allpass'][ft]||'lowpass';
+ fl1.type=T1;fl2.type=ft<=4?(s24?T1:'allpass'):(ft===5||ft===6?'lowpass':'allpass');if(ft===4&&s24)fl2.type='allpass';
  const cut=clamp(tm(P.fc.v,20,20000)*(P.fk.v===0?1:Math.pow(2,((nk-60)/12)*(P.fk.v/32))),20,20000);
- const q=.5+P.fr.v/127*14;fl1.Q.value=q;fl2.Q.value=P.f24.v?q*.6:.7;
+ const r01=P.fr.v/127,tame=x=>{const u=clamp((Math.log2(x)-11.55)/(13.3-11.55),0,1);return 1-.3*u*u*(3-2*u);},tmq=tame(cut);
+ const qMax=ft===6?16:ft===5?10:ft===7?12:7.5;const q=(.5+Math.pow(r01,1.3)*qMax)*tmq;fl1.Q.value=q;fl2.Q.value=ft===5?q*.55:ft===6?.5:s24?q*.6:.7;
+ if(ft===4){fl1.gain.value=6+r01*6;}
  const dep=P.fe.v/64*5;const peak=clamp(cut*Math.pow(2,dep),20,20000),sus=clamp(cut*Math.pow(2,dep*P.fes.v/127),20,20000);
  const fa=tm(P.fea.v,.002,3),fd=tm(P.fed.v,.01,4);
  fl1.frequency.setValueAtTime(cut,t);fl1.frequency.linearRampToValueAtTime(peak,t+fa);fl1.frequency.setTargetAtTime(sus,t+fa,fd/3);
@@ -1206,10 +1220,18 @@ function noteOn(n,vel){ensureAudio();if(!ctx||!S.sound)return;if(ctx.state==='su
  const vs=(vel||100)/100;amp.gain.linearRampToValueAtTime(vs,t+aa);amp.gain.setTargetAtTime(as*vs,t+aa,ad/3);
  if(modF){modF.connect(fl1.detune);modF.connect(fl2.detune);oscs[0].addEventListener('ended',()=>{try{modF.disconnect(fl1.detune);modF.disconnect(fl2.detune)}catch(e){}});}
  /* The plugin filter has a soft saturating input (satD) that rounds the saw peaks. SW 1 keeps it as it was; SW 2 and SW 3 give it 2x headroom (peaks stay spiky) and carry the level trim after it. Only modelled for the SUPER SAW waveform. */
+ /* extra filter types: drive for MOOG LADDER, ACID, SCREAMER; vowel bank for FORMANT; feedback delay for COMB */
+ const xIn=ctx.createGain();
+ if(ft>=5&&ft<=7){const dv=ft===7?2.4:1.2,pg=ctx.createGain();pg.gain.value=dv/3;const ws2=ctx.createWaveShaper();ws2.curve=satCurve();ws2.oversample='4x';const og=ctx.createGain();og.gain.value=(ft===7?.62*3/1.6:3/dv);xIn.connect(pg);pg.connect(ws2);ws2.connect(og);og.connect(fl1);}
+ else if(ft===8){const F=[[730,1090,2440],[530,1840,2480],[270,2290,3010],[570,840,2410],[300,870,2240]];const pos=clamp((Math.log2(Math.max(20,cut))-7.2)/(12.6-7.2),0,1)*4,i0=Math.min(3,Math.floor(pos)),tt=pos-i0;
+  const sum=ctx.createGain();sum.gain.value=1.6;[1,.63,.4].forEach((a,b)=>{const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=F[i0][b]+(F[i0+1][b]-F[i0][b])*tt;bp.Q.value=(b===0?3:5)+r01*9;const g=ctx.createGain();g.gain.value=a;xIn.connect(bp);bp.connect(g);g.connect(sum);});sum.connect(fl1);}
+ else if(ft===9){const dl=ctx.createDelay(1);dl.delayTime.value=1/clamp(cut,20,8000);const fb=ctx.createGain();fb.gain.value=.93*Math.pow(r01*tmq,.6);const dmp=ctx.createBiquadFilter();dmp.type='lowpass';dmp.frequency.value=6000;
+  const sum=ctx.createGain();const out=ctx.createGain();out.gain.value=1-.55*fb.gain.value;xIn.connect(sum);sum.connect(dl);dl.connect(dmp);dmp.connect(fb);fb.connect(sum);sum.connect(out);out.connect(fl1);}
+ else xIn.connect(fl1);
  if(w1===0){const sw=P.o1sw?P.o1sw.v:0,m1=P.o1c2.v/127,cg=(-0.55366*m1+0.99785)*(sw===1?1.25:1),sg=-0.73764*m1*m1+1.2841*m1+0.044372,nrm=0.9/Math.sqrt(cg*cg+6*sg*sg),K=0.7*nrm/.22,hr=sw===0?1:sw===2?.75:.5,trim=sw===0?1:sw===2?.66:.98;
   const pre=ctx.createGain();pre.gain.value=K*hr/3;const ws=ctx.createWaveShaper();ws.curve=satCurve();ws.oversample='4x';const post=ctx.createGain();post.gain.value=trim/(hr*K);
-  mixO.connect(pre);pre.connect(ws);ws.connect(post);post.connect(fl1);}
- else mixO.connect(fl1);
+  mixO.connect(pre);pre.connect(ws);ws.connect(post);post.connect(xIn);}
+ else mixO.connect(xIn);
  fl1.connect(fl2);fl2.connect(amp);amp.connect(master);
  const vo={oscs,amp,fl1,fl2,rel:tm(P.aer.v,.01,5),t0:t,aa,ad,fa,fd,pa:pa_,pdc,tr:null};voices.set(n,vo);LV.last=vo;setActive(n,true);}
 function noteOff(n,quick){const v=voices.get(n);if(!v||!ctx)return;voices.delete(n);setActive(n,false);const t=ctx.currentTime,r=quick?.03:v.rel;v.tr=t;

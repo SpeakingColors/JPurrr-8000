@@ -291,7 +291,8 @@ enum ParamIndex : int {
     P_qm4y = 285,
     P_qm4z = 286,
     P_o1sw = 287,
-    kNumParams = 288
+    P_o1hp = 288,
+    kNumParams = 289
 };
 
 enum class PType : uint8_t { Knob, Slider, Switch, Option, Display };

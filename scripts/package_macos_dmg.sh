@@ -52,6 +52,13 @@ cp "$ROOT/LICENSE" "$STAGE/LICENSE"
 
 DMG="$OUT/JPurrr-8000-$VER-macOS.dmg"
 rm -f "$DMG"
-hdiutil create -volname "JPurrr-8000" -srcfolder "$STAGE" -fs HFS+ -format UDZO -ov "$DMG" >/dev/null
+# GitHub macOS runners sometimes answer "hdiutil: create failed - Resource busy": wait and try again (up to 5 times).
+ok=0
+for try in 1 2 3 4 5; do
+  if hdiutil create -volname "JPurrr-8000" -srcfolder "$STAGE" -fs HFS+ -format UDZO -ov "$DMG" >/dev/null; then ok=1; break; fi
+  echo "hdiutil create failed (try $try), retrying in $((try * 10)) s" >&2
+  sleep $((try * 10))
+done
+[ "$ok" = 1 ] || { echo "hdiutil create failed 5 times" >&2; exit 1; }
 hdiutil verify "$DMG" >/dev/null
 echo "$DMG"

@@ -33,6 +33,7 @@ struct PatchParams {
     };
     float s[S_count] = {};
     int swType = 0;   // SUPER SAW type of OSC 1 (live, not structural)
+    bool hpSteep = false;   // SAW HP: false SOFT (one pole at 0.8 x pitch), true STEEP (2 pole Butterworth at the pitch)
     int o1w = 0, o2w = 0, od = 0, ft = 2, ap = 0, l1w = 0, pgSel = 0;
     bool f24 = true, ring = false, sync = false, mono = false, leg = false, uni = false, porta = false, o2ext = false;
     bool velMorph = false, analogEnv = false, l1sync = false;
@@ -124,6 +125,9 @@ struct Voice {
     // per block constants for the oscillator section
     int kind1 = 0, kind2 = 0;                   // wave ids
     float ssGain[7] = {}; float ssHpA = 0.f;
+    bool hpSteep = false;                       // SAW HP STEEP: 2 pole high pass (TPT state variable, k = sqrt 2) on both Super Saw stacks
+    float hA1 = 1.f, hA2 = 0.f, hA3 = 0.f, hA1b = 1.f, hA2b = 0.f, hA3b = 0.f;
+    float hZ0 = 0.f, hZ1 = 0.f, hZ0b = 0.f, hZ1b = 0.f;
     int swType = 0;                             // SUPER SAW type of OSC 1: 0 SW 1 (ours), 1 SW 2 (JE-8086 voicing), 2 SW 3 (thick voicing)
     float swB0 = 1.f, swB1 = 0.f, swB2 = 0.f, swA1 = 0.f, swA2 = 0.f, swZ1 = 0.f, swZ2 = 0.f;   // voicing high shelf (biquad, transposed direct form 2)
     float tB0 = 1.f, tB1 = 0.f, tB2 = 0.f, tA1 = 0.f, tA2 = 0.f, tZ1 = 0.f, tZ2 = 0.f, swTrim = 1.f;

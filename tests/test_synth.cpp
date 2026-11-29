@@ -121,7 +121,7 @@ namespace {
 // Frequency of a free running filter fed only by a tiny noise seed: counts rising zero crossings.
 double ringFrequency(bool pole24, int type, double fc, double sr) {
     dsp::VoiceFilter f; dsp::Rng rng; rng.seed(5);
-    const double g = std::tan(dsp::kPi * fc / sr), k = pole24 ? dsp::ladderK(1.0) : dsp::svfK(1.0);
+    const double g = std::tan(dsp::kPi * fc / sr), k = dsp::filterK(type, pole24, 1.0);
     const int warm = (int) (sr * 2.0), meas = (int) (sr * 1.0);
     float prev = 0.f; int crossings = 0; double first = -1, last = -1; double peak = 0;
     for (int i = 0; i < warm + meas; ++i) {
@@ -138,13 +138,15 @@ double ringFrequency(bool pole24, int type, double fc, double sr) {
 }  // namespace
 
 TEST(synth_filter_self_oscillation) {
-    // At maximum resonance the filter rings at its cutoff frequency (zero delay feedback keeps it exact).
-    for (double fc : { 200.0, 1000.0, 5000.0 }) {
-        const double f24 = ringFrequency(true, 2, fc, 48000.0), f12 = ringFrequency(false, 2, fc, 48000.0);
-        CHECK(std::fabs(1200.0 * std::log2(f24 / fc)) < 3.0);
-        CHECK(std::fabs(1200.0 * std::log2(f12 / fc)) < 3.0);
-    }
-    CHECK(ringFrequency(true, 2, 1000.0, 96000.0) > 990.0);
+    // Owner rule (v0.3.5): a Super Saw synth, not an acid synth. No type rings on its own at the top of the knob any more
+    // (the JP types decay fast, see test_filters.cpp; MOOG LADDER, ACID and SCREAMER ring longer but still die away).
+    for (double fc : { 200.0, 1000.0, 5000.0 })
+        for (int t = 0; t <= dsp::kScreamer; ++t)
+            for (int s24 = 0; s24 < 2; ++s24) {
+                const double fr = ringFrequency(s24 != 0, t, fc, 48000.0);
+                if (fr != 0.0) std::printf("  type %d 24dB %d at %g Hz rings on its own at %.1f Hz\n", t, s24, fc, fr);
+                CHECK(fr == 0.0);
+            }
     // mid resonance does not ring
     dsp::VoiceFilter f; double peak = 0; const double g = std::tan(dsp::kPi * 1000.0 / 48000.0);
     dsp::Rng rng; rng.seed(9);

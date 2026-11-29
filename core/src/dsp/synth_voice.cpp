@@ -55,6 +55,7 @@ void PatchParams::derive(const int* v, float partDetuneCents) {
     s[S_kshift] = 12.f * v[P_ksh] + v[P_ptr];
 
     swType = std::min(2, std::max(0, v[P_o1sw]));
+    hpSteep = v[P_o1hp] != 0;
     o1w = std::min(6, std::max(0, v[P_o1w])); o2w = std::min(4, std::max(0, v[P_o2w]));
     if (o2w == 4 && !v[P_o2ss]) o2w = 1;             // SUPER SAW on OSC 2 only with the EXTRA switch on, else SAW (mockup rule)
     od = v[P_od]; ft = v[P_ft]; f24 = v[P_f24] != 0; ap = v[P_ap];
@@ -146,7 +147,7 @@ void Voice::reset() {
     aenv.kill(); fenv.kill(); filt.reset(); dec.reset(); dec2.reset(); bo1.reset(); bo2.reset();
     for (auto& b : bs) b.reset();
     for (auto& b : bs2) b.reset();
-    lastY2 = fbState = fbOut = ssHp = ssHp2 = 0.f; nz1[0] = nz1[1] = nz2[0] = nz2[1] = 0.f;
+    lastY2 = fbState = fbOut = ssHp = ssHp2 = 0.f; hZ0 = hZ1 = hZ0b = hZ1b = 0.f; nz1[0] = nz1[1] = nz2[0] = nz2[1] = 0.f;
     declick = 0.f; fadeG = 1.f; ampG = dAmpG = 0.f;
 }
 
@@ -160,7 +161,7 @@ void Voice::start(const PatchParams& P, int partIdx, int ch_, int note_, int vel
     filt.reset(); dec.reset(); dec2.reset(); bo1.reset(); bo2.reset();
     for (auto& b : bs) b.reset();
     for (auto& b : bs2) b.reset();
-    lastY2 = fbState = fbOut = ssHp = ssHp2 = 0.f; nz1[0] = nz1[1] = nz2[0] = nz2[1] = 0.f;
+    lastY2 = fbState = fbOut = ssHp = ssHp2 = 0.f; hZ0 = hZ1 = hZ0b = hZ1b = 0.f; nz1[0] = nz1[1] = nz2[0] = nz2[1] = 0.f;
     aenv.setTimes(sr, P.aA, P.aD, P.aS, P.aR); fenv.setTimes(sr, P.fA, P.fD, P.fS, P.fR);
     aenv.gate(false); fenv.gate(false);
     penv = 0.f; penvAttack = true;
@@ -239,7 +240,7 @@ void Voice::control(const PatchParams& P, const BlockCtl& C, bool snap) {
         if (snap) { cur = target; d = 0.0; } else d = (target - cur) / kControlBlock;
     };
 
-    swType = P.swType; kind1 = P.o1w; kind2 = P.o2ext ? 8 : P.o2w;                             // 8: the external input is the OSC 2 source
+    swType = P.swType; hpSteep = P.hpSteep; kind1 = P.o1w; kind2 = P.o2ext ? 8 : P.o2w;                             // 8: the external input is the OSC 2 source
     const float c11 = P.s[PatchParams::S_o1c1], c12 = P.s[PatchParams::S_o1c2];
     const float c21 = P.s[PatchParams::S_o2c1], c22 = P.s[PatchParams::S_o2c2];
 
@@ -254,6 +255,10 @@ void Voice::control(const PatchParams& P, const BlockCtl& C, bool snap) {
         for (int k = 0; k < 7; ++k) ssGain[k] = (float) ((k == 3 ? cg : sg) * norm);
         // High pass following the pitch (Szabo: the real unit has one). Cutoff not measured: 0.8 x note frequency. Unverified.
         ssHpA = (float) (1.0 - std::exp(-kTwoPi * 0.8 * f1 * inv));
+        {   // SAW HP STEEP: 2 pole Butterworth high pass at the note pitch (Szabo, as carried in the SuperCollider port)
+            const double hg = std::tan(kPi * std::min(f1, 0.45 * osr) / osr), hk = 1.41421356, a1 = 1.0 / (1.0 + hg * (hg + hk));
+            hA1 = (float) a1; hA2 = (float) (hg * a1); hA3 = (float) (hg * hg * a1);
+        }
         setVoicing();
     } else {
         swIn = 1.f; swOut = 1.f;
@@ -290,6 +295,10 @@ void Voice::control(const PatchParams& P, const BlockCtl& C, bool snap) {
         const double norm = 0.9 / std::sqrt(cg * cg + 6.0 * sg * sg);
         for (int k = 0; k < 7; ++k) ss2Gain[k] = (float) ((k == 3 ? cg : sg) * norm);
         ssHpA2 = (float) (1.0 - std::exp(-kTwoPi * 0.8 * f2 * inv));
+        {   // SAW HP STEEP: 2 pole Butterworth high pass at the note pitch (Szabo, as carried in the SuperCollider port)
+            const double hg = std::tan(kPi * std::min(f2, 0.45 * osr) / osr), hk = 1.41421356, a1 = 1.0 / (1.0 + hg * (hg + hk));
+            hA1b = (float) a1; hA2b = (float) (hg * a1); hA3b = (float) (hg * hg * a1);
+        }
     }
     switch (kind2) {
         case 0: pw2 = clampf(0.1f + 0.8f * c21 / 127.f + l1 * (c22 / 127.f) * 0.3f, 0.05f, 0.95f); break;
@@ -337,10 +346,18 @@ void Voice::control(const PatchParams& P, const BlockCtl& C, bool snap) {
         if (P.velMorph) oct += (vel - 100) / 127.f * 1.5f;           // own interpretation of the velocity switch
         double hz = std::exp2((double) oct);
         hz = std::min(std::min(20000.0, 0.49 * sr), std::max(20.0, hz));
-        ftype = P.ft; p24 = P.f24;
+        const int newType = std::min((int) kFilterTypes - 1, std::max(0, P.ft));
+        if (newType != ftype && (newType >= kMoog || ftype >= kMoog)) filt.reset();   // a different structure starts from rest
+        ftype = newType; p24 = P.f24;
         const double gT = std::tan(kPi * hz / sr);
         const double r = P.s[PatchParams::S_res];
-        const double kT = p24 ? ladderK(r) : svfK(r);
+        // Resonance: type mapping, then eased off on high cutoffs (k is feedback for ladders, damping for the 2 pole types).
+        const double tm = highTame(hz);
+        const bool damping = ftype == kScreamer || (ftype <= kPeak && !p24);
+        double kT = filterK(ftype, p24, r);
+        kT = damping ? kT / tm : kT * tm;
+        if (ftype == kFormant) filt.setFormant(hz, r * tm, sr, kControlBlock);
+        else if (ftype == kComb) filt.setComb(hz, r * tm, sr, snap ? 0 : kControlBlock);
         ramp(g, dg, gT); ramp(kf, dkf, kT);
         filt.guard();
     }
@@ -424,8 +441,14 @@ inline float Voice::oscStep() {
                     sum += bs[k].push(v);
                 }
             }
-            ssHp += ssHpA * (sum - ssHp);
-            y1 = sum - ssHp;
+            if (hpSteep) {
+                const float v3 = sum - hZ1, v1 = hA1 * hZ0 + hA2 * v3, v2 = hZ1 + hA2 * hZ0 + hA3 * v3;
+                hZ0 = 2.f * v1 - hZ0; hZ1 = 2.f * v2 - hZ1;
+                y1 = sum - 1.41421356f * v1 - v2;
+            } else {
+                ssHp += ssHpA * (sum - ssHp);
+                y1 = sum - ssHp;
+            }
             if (swType > 0) {
                 float o = swB0 * y1 + swZ1; swZ1 = swB1 * y1 - swA1 * o + swZ2; swZ2 = swB2 * y1 - swA2 * o; y1 = o;
                 if (swType > 1) { o = tB0 * y1 + tZ1; tZ1 = tB1 * y1 - tA1 * o + tZ2; tZ2 = tB2 * y1 - tA2 * o; y1 = o; }
@@ -480,8 +503,14 @@ inline float Voice::oscStep() {
                         sum += bs2[k].push(v);
                     }
                 }
-                ssHp2 += ssHpA2 * (sum - ssHp2);
-                y2 = sum - ssHp2;
+                if (hpSteep) {
+                    const float v3 = sum - hZ1b, v1 = hA1b * hZ0b + hA2b * v3, v2 = hZ1b + hA2b * hZ0b + hA3b * v3;
+                    hZ0b = 2.f * v1 - hZ0b; hZ1b = 2.f * v2 - hZ1b;
+                    y2 = sum - 1.41421356f * v1 - v2;
+                } else {
+                    ssHp2 += ssHpA2 * (sum - ssHp2);
+                    y2 = sum - ssHp2;
+                }
                 break;
             }
             case 0: y2 = waveTick(ph2, bo2, inc2, 0, pw2, 0.f, 0.f, 0.f, 0.f, syncOn && mWrap, mT, w2, t2); break;

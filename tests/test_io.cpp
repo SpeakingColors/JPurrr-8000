@@ -303,7 +303,7 @@ TEST(io_sysex_field_table_is_consistent) {
         CHECK(f[i].offset >= 16 && f[i].offset + f[i].bytes <= kSysexPatchSize);
         for (int k = 0; k < f[i].bytes; ++k) { CHECK(!seenOffset[f[i].offset + k]); seenOffset[f[i].offset + k] = true; }
         CHECK((f[i].offset >= 239) == f[i].eightyEightyOnly);
-        if (f[i].conv == 'L') CHECK(kParams[idx].max - kParams[idx].min == f[i].wireMax);
+        if (f[i].conv == 'L' && std::string(f[i].id) != "ft") CHECK(kParams[idx].max - kParams[idx].min == f[i].wireMax);   // ft: extra types beyond the wire are written as LPF
         if (f[i].conv == 'N') CHECK(-kParams[idx].min == f[i].wireMax && kParams[idx].max == 0);
     }
     CHECK(seenOffset[36]);          // OSC2 fine byte belongs to the pair
@@ -345,6 +345,7 @@ TEST(io_sysex_roundtrip_values) {
     for (int it = 0; it < 300; ++it) {
         Patch a = (it < factoryCount()) ? factoryPatch(it) : randomMappedPatch(rng);
         a.v[P_o2wide] = 0;
+        if (a.v[P_ft] > 2) a.v[P_ft] = 2;                    // extra filter types are written as LPF (test_filters.cpp)
         if (a.v[P_o2w] == 4) a.v[P_o2w] = 1;                 // OSC 2 SUPER SAW is not on the wire: it is written as SAW (own test below)
         auto ex = patchToSysexIndex(a, SysexModel::JP8080, 0x10, it % 128);
         CHECK(ex.ok);
