@@ -1,0 +1,220 @@
+{
+ "source": "Generic AI-written style-study grids and our own demo hooks from the Studio 87 notes (not copies of songs; artist and song grids are never imported). Note names C4 = MIDI 60, sharps only.",
+ "melodies": [
+  {
+   "id": "gr_trance_anthem_fsm",
+   "name": "Anthem lead, F# minor, F#m-D-A-E",
+   "bpm": 138,
+   "bars": [
+    "C#5 - - A4 - B4 - C#5 - - E5 - C#5 - B4 A4",
+    "D5 - - A4 - B4 - D5 - - F#5 - E5 - D5 -",
+    "E5 - - C#5 - D5 - E5 - - A5 - G#5 - F#5 E5",
+    "G#5 - - E5 - F#5 - G#5 - - E5 - B4 - C#5 D5"
+   ],
+   "from_grid": "trance-anthem-fsm"
+  },
+  {
+   "id": "gr_uplifting_climax_gm",
+   "name": "Uplifting climax, G minor, D#maj7-F6-Gm9-A#/D",
+   "bpm": 140,
+   "bars": [
+    "A#4 - - G4 - - D5 - D#5 - F5 - G5 - F5 D#5",
+    "F5 - - C5 - - A4 - C5 - D5 - F5 - G5 A5",
+    "A#5 - - A5 - G5 F5 - D5 - G5 - A#5 - A5 G5",
+    "F5 - - D5 - D#5 D5 - A#4 - C5 - D5 - D#5 F5"
+   ],
+   "from_grid": "uplifting-climax-gm"
+  },
+  {
+   "id": "gr_cinematic_breakdown_gm",
+   "name": "Breakdown lead, G minor, D#maj7-F6-Gm9-Dm7",
+   "bpm": 138,
+   "bars": [
+    "D5 - - A#4 - - G4 - A#4 - D5 - G5 - F5 D5",
+    "C5 - - A4 - - F4 - A4 - C5 - F5 - D#5 D5",
+    "A5 - - G5 - - D5 - A#4 - D5 - A#5 - A5 G5",
+    "F5 - - D5 - D#5 D5 - C5 - A4 - A#4 - C5 D5"
+   ],
+   "from_grid": "cinematic-breakdown-gm"
+  },
+  {
+   "id": "gr_jp_pluck_anthem_gm",
+   "name": "JP pluck anthem, G minor, Gm-D#-A#-F",
+   "bpm": 138,
+   "bars": [
+    "D5 . . A#4 . . G4 . D5 . . F5 . . D5 .",
+    "D#5 . . A#4 . . G4 . D#5 . . G5 . . F5 D#5",
+    "F5 . . D5 . . A#4 . F5 . . A#5 . . A5 G5",
+    "A5 - . F5 . . C5 . D5 . F5 . G5 . F5 D5"
+   ],
+   "from_grid": "jp-pluck-anthem-gm"
+  },
+  {
+   "id": "gr_pedal_tone_am",
+   "name": "Pedal tone pluck, A minor, Fmaj7-G6-Am-C/G",
+   "bpm": 138,
+   "bars": [
+    "A4 . E5 . A4 . E5 B4 . E5 . C5 . E5 B4 .",
+    "B4 . E5 . B4 . E5 C5 . E5 . D5 . E5 C5 .",
+    "C5 . A5 . C5 . A5 D5 . A5 . E5 . A5 G5 .",
+    "G4 G5 . E4 E5 . C4 C5 . D4 D5 . E4 E5 G5 A5"
+   ],
+   "from_grid": "pedal-tone-am"
+  },
+  {
+   "id": "gr_gate_arp_dm",
+   "name": "16th gate arp, D minor, Dm-A#-C-Am",
+   "bpm": 138,
+   "bars": [
+    "D4 A4 F4 D5 A4 F4 E5 A4 F4 D5 A4 F4 C5 A4 D5 A4",
+    "A#3 F4 D4 D5 F4 D4 C5 F4 D4 A#4 F4 D4 A4 F4 A#4 F4",
+    "C4 G4 E4 E5 G4 E4 D5 G4 E4 C5 G4 E4 B4 G4 C5 G4",
+    "A3 E4 C4 C5 E4 C4 B4 E4 C4 A4 E4 C4 G4 A4 B4 C5"
+   ],
+   "from_grid": "gate-arp-dm"
+  },
+  {
+   "id": "gr_pop_trance_hook_fsm_136",
+   "name": "Pop trance hook, F# minor, Dmaj9-E6-F#m7-C#m7",
+   "bpm": 136,
+   "bars": [
+    "F#5 - E5 C#5 - A4 B4 C#5 - E5 - F#5 - E5 C#5 B4",
+    "C#5 - B4 G#4 - E4 F#4 G#4 - B4 - C#5 - B4 G#4 F#4",
+    "A4 - B4 C#5 - E5 F#5 A5 - G#5 - F#5 - E5 C#5 B4",
+    "C#5 - - B4 - A4 G#4 - A4 - B4 - C#5 - E5 F#5"
+   ],
+   "from_grid": "pop-trance-hook-fsm-136"
+  },
+  {
+   "id": "gr_acid_trance_uplifter_dm_138",
+   "name": "Acid uplifter, D minor, Dm-A#",
+   "bpm": 138,
+   "bars": [
+    "D2 D3 A2 F2 D3 A2 F2 D2 E3 D3 A2 F2 C3 A2 D3 F3",
+    "A#1 A#2 F2 D2 A#2 F2 D2 A#1 C3 A#2 F2 D2 A2 F2 A#2 D3"
+   ],
+   "from_grid": "acid-trance-uplifter-dm-138"
+  },
+  {
+   "id": "gr_hands_up_332_hook_g_142",
+   "name": "Hands up 3-3-2 hook, G major, Em7-Cmaj9-Gadd9-Dsus4 D",
+   "bpm": 142,
+   "bars": [
+    "B4 - . G4 - A4 B4 - . D5 - B4 - A4 G4 -",
+    "E5 - . C5 - D5 E5 - . F#5 - G5 - F#5 E5 D5",
+    "D5 - . B4 - G4 A4 - . B4 - D5 - E5 D5 B4",
+    "A4 - - G4 - F#4 G4 - - A4 - B4 - C5 B4 A4"
+   ],
+   "from_grid": "hands-up-332-hook-g-142"
+  },
+  {
+   "id": "gr_jpurrr_hands_up_demo_c_142",
+   "name": "Hands up bounce hook, C major, F-C-G-Am-F-C",
+   "bpm": 142,
+   "bars": [
+    "A4 . C5 F5 - . E5 . C5 . F5 A5 - . G5 .",
+    "G5 . E5 C5 - . E5 . G5 . E5 D5 - . C5 .",
+    "B4 . D5 G5 - . A5 . B5 . A5 G5 - . A5 .",
+    "A5 . G5 E5 - . C5 . E5 . D5 C5 - . B4 .",
+    "A4 . C5 F5 - . E5 . C5 . F5 A5 - . G5 .",
+    "G5 . E5 C5 - . E5 . G5 . A5 B5 - . C6 -"
+   ],
+   "from_grid": "jpurrr-hands-up-demo-c-142"
+  },
+  {
+   "id": "gr_jpurrr_pluck_to_lead_am_138",
+   "name": "Pluck to lead line, A minor, G-Am-F",
+   "bpm": 138,
+   "bars": [
+    "D5 - G5 - B5 - G5 - A5 - - - B5 - - -",
+    "C6 - - - - - B5 - A5 - - - G5 - E5 -",
+    "F5 - - - - - G5 - A5 - - - - - - -"
+   ],
+   "from_grid": "jpurrr-pluck-to-lead-am-138"
+  },
+  {
+   "id": "gr_euphoric_hs_fsm",
+   "name": "Euphoric hardstyle lead, F# minor, F#m-D-A-E",
+   "bpm": 150,
+   "bars": [
+    "C#5 - E5 F#5 - E5 C#5 - B4 - C#5 - A4 - B4 C#5",
+    "D5 - F#5 A5 - F#5 E5 - D5 - E5 - F#5 - G#5 A5",
+    "C#6 - B5 A5 - G#5 A5 - E5 - F#5 - A5 - B5 C#6",
+    "B5 - - G#5 - E5 - F#5 - G#5 A5 G#5 F#5 E5 D5 C#5"
+   ],
+   "from_grid": "euphoric-hs-fsm"
+  },
+  {
+   "id": "gr_eurobeat_brass_riff_dm",
+   "name": "Eurobeat riff, D minor, Dm-A#-C-A7",
+   "bpm": 158,
+   "bars": [
+    "D5 . A4 D5 E5 F5 . E5 D5 . A4 D5 F5 G5 A5 -",
+    "A#5 . A5 G5 F5 G5 . F5 E5 . D5 C5 D5 E5 F5 G5",
+    "E5 . C5 E5 F5 G5 . A5 G5 . E5 C5 E5 G5 A5 A#5",
+    "A5 G5 F5 E5 D5 C#5 D5 E5 F5 E5 D5 C#5 A4 C#5 E5 G5"
+   ],
+   "from_grid": "eurobeat-brass-riff-dm"
+  },
+  {
+   "id": "gr_happy_kit_lead_fsm",
+   "name": "Happy hardcore anthem, F# minor, F#m-D-A-E",
+   "bpm": 170,
+   "bars": [
+    "C#5 . E5 F#5 . E5 . C#5 . B4 A4 . B4 . C#5 E5",
+    "F#5 . E5 F#5 . A5 . F#5 . E5 C#5 . B4 . C#5 E5",
+    "A5 - . G#5 A5 B5 . A5 . F#5 E5 . C#5 E5 F#5 A5",
+    "B5 B4 . G#5 G#4 . E5 E4 . F#5 G#5 A5 B5 A5 G#5 E5"
+   ],
+   "from_grid": "happy-kit-lead-fsm"
+  },
+  {
+   "id": "gr_happy_hardcore_singalong_am_170",
+   "name": "Happy hardcore singalong, A minor, Fmaj7-G6-Am7-Em7",
+   "bpm": 170,
+   "bars": [
+    "E5 - C5 A4 - C5 D5 E5 - G5 - E5 - D5 C5 A4",
+    "D5 - B4 G4 - B4 C5 D5 - G5 - F5 - E5 D5 B4",
+    "C5 - A4 E4 - A4 B4 C5 - E5 - A5 - G5 E5 C5",
+    "B4 B5 . G5 G4 . E5 E4 . D5 E5 G5 A5 G5 E5 D5"
+   ],
+   "from_grid": "happy-hardcore-singalong-am-170"
+  },
+  {
+   "id": "gr_rave_piano_hook_c",
+   "name": "Rave piano hook, C major, Am-F-C-G",
+   "bpm": 170,
+   "bars": [
+    "E5 . E5 C5 . A4 . E5 . D5 C5 . B4 . C5 D5",
+    "E5 . E5 C5 . A4 . F5 . E5 D5 . C5 . A4 B4",
+    "G5 . G5 E5 . C5 . A5 . G5 E5 . D5 . C5 E5",
+    "D5 D6 . B4 B5 . G4 G5 . A4 B4 C5 D5 E5 F5 G5"
+   ],
+   "from_grid": "rave-piano-hook-c"
+  },
+  {
+   "id": "gr_silky_uk_hc_dm",
+   "name": "UK hardcore silky lead, D minor, A#maj7-C6-Dm9-Am7",
+   "bpm": 170,
+   "bars": [
+    "F5 - . D5 - C5 - D5 - - A5 - G5 - F5 D5",
+    "E5 - . C5 - D5 - E5 - - G5 - F5 - E5 C5",
+    "A5 - . F5 - G5 - A5 - - C6 - A#5 - A5 G5",
+    "E5 - . C5 - D5 - E5 - - D5 C5 A4 C5 D5 E5"
+   ],
+   "from_grid": "silky-uk-hc-dm"
+  },
+  {
+   "id": "gr_stadium_hc_f",
+   "name": "UK hardcore stadium lead, F major, Dm-A#-F-C",
+   "bpm": 170,
+   "bars": [
+    "A4 . D5 F5 - E5 . D5 . C5 A4 . C5 . D5 F5",
+    "G5 - . F5 . D5 . A#4 . C5 D5 . F5 . G5 A5",
+    "C6 - - A5 . G5 . F5 . D5 C5 . F5 G5 A5 A#5",
+    "G5 - . E5 . C5 . D5 . E5 F5 G5 A5 G5 E5 C5"
+   ],
+   "from_grid": "stadium-hc-f"
+  }
+ ]
+}

@@ -3,6 +3,8 @@
 
 Sources:
   data/player_import_supurrsaw.json  demos from SupurrSaw (same author, AGPL-3.0-or-later)
+  data/player_import_makina.json     makina punteo leads
+  data/player_import_grids.json      lead hooks from the Studio 87 grid notes (generic style studies, sharps only)
   the tables below                   uplifting trance melody grids written as 16 steps per bar,
                                      plus chord pad and bass backings for the same progressions
 
@@ -24,6 +26,15 @@ def midi(name):
         p += 1 if name[i] == '#' else -1
         i += 1
     return (int(name[i:]) + 1) * 12 + p
+
+
+FLAT_TO_SHARP = {'Db': 'C#', 'Eb': 'D#', 'Gb': 'F#', 'Ab': 'G#', 'Bb': 'A#'}
+
+
+def sharp_names(text):
+    """Db Eb Gb Ab Bb (also inside chord names like Bbmaj7, Ebm) -> C# D# F# G# A#"""
+    import re
+    return re.sub(r'(?<![A-Za-z#])([DEGAB])b(?=$|[^a-z]|m|aug|dim|sus|add)', lambda m: FLAT_TO_SHARP[m.group(1) + 'b'], text)
 
 
 def pcs(name):
@@ -309,8 +320,33 @@ def main():
                 ev.append([b * 4 + i * 0.25, round(0.25 * n * (0.8 if n == 1 else 0.92), 3), midi(t), 108 if i % 4 == 0 else 92])
                 i += n
         demos.append(dict(id=m['id'], group='Makina (punteo leads)', name=m['name'], bpm=m['bpm'], ev=ev, beats=len(m['bars']) * 4))
+    # Lead hooks from the shared Studio 87 grid notes (generic AI style studies and our own demo hooks, sharps only)
+    gr = json.load(open(os.path.join(ROOT, 'data', 'player_import_grids.json')))['melodies']
+    for m in gr:
+        ev = []
+        for b, bar in enumerate(m['bars']):
+            toks = bar.split()
+            if len(toks) != 16:
+                problems.append('%s bar %d has %d steps' % (m['id'], b + 1, len(toks)))
+            if any('b' in t[1:2] for t in toks if t not in ('.', '-')):
+                problems.append('%s bar %d has a flat; use sharps' % (m['id'], b + 1))
+            i = 0
+            while i < len(toks):
+                t = toks[i]
+                if t in ('.', '-'):
+                    i += 1
+                    continue
+                n = 1
+                while i + n < len(toks) and toks[i + n] == '-':
+                    n += 1
+                ev.append([b * 4 + i * 0.25, round(0.25 * n * (0.8 if n == 1 else 0.92), 3), midi(t), 108 if i % 4 == 0 else (100 if i % 2 == 0 else 90)])
+                i += n
+        demos.append(dict(id=m['id'], group='Trance, hands up and hardcore leads', name=m['name'], bpm=m['bpm'], ev=ev, beats=len(m['bars']) * 4))
     pm = [d for d in demos if d['id'] == 'tr_pulse_fsm'][0]
     demos.append(dict(id='mk_pulse_fsm', group='Makina (punteo leads)', name='Pulse motif, F#m-D-A-E-F#m-D-A-E', bpm=pm['bpm'], ev=[list(e) for e in pm['ev']], beats=pm['beats']))
+    # User rule: sharps only, never flats, in every name shown (chord names in piece titles)
+    for d in demos:
+        d['name'] = sharp_names(d['name'])
     seen = set()
     for d in demos:
         if d['id'] in seen:
@@ -324,7 +360,7 @@ def main():
         if d['group'] not in order:
             order.append(d['group'])
     # trance groups first
-    first = ['Uplifting trance melodies', 'Uplifting trance backings', 'Trance riffs (test patterns)', 'Makina (punteo leads)']
+    first = ['Uplifting trance melodies', 'Uplifting trance backings', 'Trance riffs (test patterns)', 'Trance, hands up and hardcore leads', 'Makina (punteo leads)']
     order = first + [g for g in order if g not in first]
     lib = dict(format=1, note='Built by tools/build_player_library.py. Events: [beat, length in beats, MIDI note (60 = C4), velocity 1..127].',
                groups=[dict(name=g, items=[d for d in demos if d['group'] == g]) for g in order])

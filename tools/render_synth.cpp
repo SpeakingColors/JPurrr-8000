@@ -64,8 +64,11 @@ int main(int argc, char** argv) {
         else if (a == "--list") { for (int k = 0; k < factoryCount(); ++k) std::printf("%2d %s\n", k, factoryPatch(k).name.c_str()); return 0; }
         else { std::fprintf(stderr, "unknown option %s\n", a.c_str()); return 1; }
     }
+    const bool initPatch = presetName == "init";              // --preset init: the default (init) patch
+    if (initPatch) presetName.clear();
     if (!presetName.empty()) { preset = -1; for (int k = 0; k < factoryCount(); ++k) if (factoryPatch(k).name == presetName) preset = k; if (preset < 0) { std::fprintf(stderr, "no preset %s\n", presetName.c_str()); return 1; } }
-    Patch p = factoryPatch(preset);
+    Patch p = factoryPatch(preset < 0 ? 0 : preset);
+    if (initPatch) p.reset();
     for (auto& s : sets) p.v[s.first] = s.second;
     p.clampAll();
 

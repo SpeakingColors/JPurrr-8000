@@ -68,7 +68,7 @@ function tinyMidi() { const ev = []; const vl = v => { const o = [v & 127]; whil
   ok(tn[0] >= tn[1] + 12 - 12 && tn[0] - 12 >= 24, 'TRANSPOSE +12 plays an octave higher (last note ' + tn[0] + ', first note of the piece ' + tn[1] + ')');
   // 5. piece menu
   await p.click('#plSel'); await p.waitForTimeout(100); const mn = await ev(() => ({ open: window.__JPplayer.menuOpen, groups: document.querySelectorAll('#plMenu .plg').length, rows: document.querySelectorAll('#plMenu .pli').length, first: document.querySelector('#plMenu .plg span').textContent, second: document.querySelectorAll('#plMenu .plg span')[1].textContent }));
-  ok(mn.open && mn.groups === 15 && mn.rows === 173 && /trance/i.test(mn.first) && /trance/i.test(mn.second), 'menu: ' + mn.groups + ' groups, ' + mn.rows + ' pieces, first two groups "' + mn.first + '", "' + mn.second + '"');
+  ok(mn.open && mn.groups === 16 && mn.rows === 191 && /trance/i.test(mn.first) && /trance/i.test(mn.second), 'menu: ' + mn.groups + ' groups, ' + mn.rows + ' pieces, first two groups "' + mn.first + '", "' + mn.second + '"');
   await p.click('#plMenu .pli[data-i="30"]'); v = await ev(() => [window.__JPplayer.idx, window.__JPplayer.menuOpen]); ok(v[0] === 30 && !v[1], 'clicking a row chooses the piece and closes the menu');
   await p.click('#plSel'); await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); v = await ev(() => [window.__JPplayer.idx, window.__JPplayer.menuOpen]); ok(v[0] === 31 && !v[1], 'keyboard: arrow down and Enter chooses the next piece');
   await p.click('#plSel'); await p.keyboard.press('Escape'); ok(!(await ev(() => window.__JPplayer.menuOpen)), 'Escape closes the menu');
