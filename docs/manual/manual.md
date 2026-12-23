@@ -336,6 +336,13 @@ Classic with Auto is the closest to the original unit as far as it is known: Sza
 
 The Guide button shows a short list of the shortcuts. About & Support shows the version, the project links and the Ko-fi page. Support is optional. Nothing is locked and there are no reminders.
 
+About & Support also has two buttons for updates and the source code:
+
+- **Open Studio 87 Gear Updater:** opens Studio 87 Gear Updater to check this plugin for updates. Nothing is sent anywhere. If it is not installed, the GitHub page opens instead and a one-line note tells you so.
+- **Open on GitHub:** opens this plugin's home page on GitHub in your browser. Nothing is sent by the plugin.
+
+Get Studio 87 Gear Updater from github.com/SpeakingColors/gearupdater/releases.
+
 # Tips
 
 - Start with a sound from START HERE, then change one thing at a time.
