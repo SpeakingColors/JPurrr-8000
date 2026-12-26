@@ -1,11 +1,11 @@
-// Opens the approved mockup (v3.5) in headless Chromium at design scale 1 (2920 wide, the height follows the page) with the shipped fonts.
+// Opens the approved mockup (v3.16) in headless Chromium at design scale 1 (2920 wide, the height follows the page) with the shipped fonts.
 // Used by dump_layout.js and snap_mockup.js. Needs Playwright (npm) and no network.
 const fs = require('fs'), path = require('path'), os = require('os');
 let chromium; try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/npm-tools/node_modules/playwright')); }
 const ROOT = path.resolve(__dirname, '..');
-// JP_MOCKUP=<file or v3.6> loads another mockup (default stays v3.5); a bare version like v3.6 means docs/mockups/JPurrr-8000-mockup-<version>.html
+// JP_MOCKUP=<file or v3.6> loads another mockup (default is the newest, v3.16); a bare version like v3.6 means docs/mockups/JPurrr-8000-mockup-<version>.html
 const envMock = process.env.JP_MOCKUP;
-const MOCK = envMock ? (/^v\d+\.\d+$/.test(envMock) ? path.join(ROOT, 'docs/mockups/JPurrr-8000-mockup-' + envMock + '.html') : path.resolve(envMock)) : path.join(ROOT, 'docs/mockups/JPurrr-8000-mockup-v3.5.html');
+const MOCK = envMock ? (/^v\d+\.\d+$/.test(envMock) ? path.join(ROOT, 'docs/mockups/JPurrr-8000-mockup-' + envMock + '.html') : path.resolve(envMock)) : path.join(ROOT, 'docs/mockups/JPurrr-8000-mockup-v3.16.html');
 const FONTS = path.join(ROOT, 'plugin/Resources/fonts');
 
 function fontCss() {
@@ -21,7 +21,8 @@ function fontCss() {
 // The mockup is patched in memory (never on disk in docs/): design scale 1 and a few internals exposed.
 function patched(file) {
   let h = fs.readFileSync(file || MOCK, 'utf8');
-  h = h.replace('const NAT=.72,MINS=.6;', 'const NAT=1,MINS=1;');
+  h = h.replace(/const NAT=[\d.]+,MINS=[\d.]+;/, 'const NAT=1,MINS=1;');
+  if (!h.includes('const NAT=1,MINS=1;')) throw new Error('mockup zoom patch point not found: the layout would come out at the wrong size');
   h = h.replace('window.__JP={P,ORDER,DEFS,FACTORY,BANKS,TYPES,GENRES,qvals,snapshot,loadPreset};',
     'window.__JP={P,ORDER,DEFS,FACTORY,BANKS,TYPES,GENRES,qvals,snapshot,loadPreset,MPD,QBASE,QT,VMC,O1L,O2L,O1W,GPATS,PAGES,S,say,guide,settings,about,saveDlg,browser,exportDlg,importDlg,openPage,setP,showPage,fxSub,applyLook,delPreset,openDlg,closeDlg,startRename,get cur(){return cur}};');
   if (!h.includes('MPD,QBASE')) throw new Error('mockup patch point not found');

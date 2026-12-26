@@ -386,7 +386,7 @@ void Root::paint(juce::Graphics& g) {
     // footer
     g.setColour(L[hdr]); g.fillRect(juce::Rectangle<float>(kFtr.x, kFtr.y + dy, kFtr.w, kFtr.h));
     g.setColour(L[edge]); g.fillRect(juce::Rectangle<float>(kFtr.x, kFtr.y + dy, kFtr.w, 2));
-    for (auto& c : kChrome.cats) drawCat(g, juce::Rectangle<float>(c.r.x, c.r.y, c.r.w, c.r.h), L[logo]);
+    for (auto& c : kChrome.cats) drawCat(g, juce::Rectangle<float>(c.r.x, c.r.y, c.r.w, c.r.h));
     // header texts
     for (auto& t : kChrome.texts) {
         const juce::String id = t.id;

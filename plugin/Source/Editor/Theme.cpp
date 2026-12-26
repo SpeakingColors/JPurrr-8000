@@ -1,4 +1,5 @@
 #include "Theme.h"
+#include <IconData.h>
 #include "WoodData.h"
 #include "Fonts.h"
 using namespace jp;
@@ -83,23 +84,9 @@ void jp::drawHeaderButton(juce::Graphics& g, juce::Rectangle<float> r, const juc
     (void) text;
 }
 
-juce::Path jp::catPath() {
-    static juce::Path p = juce::Drawable::parseSVGPath("M5 5l10 8c3-1 7-1 10 0l10-8 1 19c0 8-7 13-16 13S4 32 4 24z");
-    return p;
-}
-void jp::drawCat(juce::Graphics& g, juce::Rectangle<float> r, juce::Colour fill) {
-    const float s = r.getWidth() / 40.0f;
-    auto t = juce::AffineTransform::scale(s).translated(r.getX(), r.getY());
-    g.setColour(fill); g.fillPath(catPath(), t);
-    const auto dark = juce::Colour(0xff0b1018);
-    g.setColour(dark);
-    g.fillEllipse(juce::Rectangle<float>(11.9f, 20.4f, 5.2f, 5.2f).transformedBy(t));
-    g.fillEllipse(juce::Rectangle<float>(22.9f, 20.4f, 5.2f, 5.2f).transformedBy(t));
-    juce::Path nose; nose.addTriangle(18.3f, 27.0f, 21.7f, 27.0f, 20.0f, 29.2f); g.fillPath(nose, t);
-    juce::Path w;
-    w.startNewSubPath(3, 26); w.lineTo(12, 25); w.startNewSubPath(3, 30); w.lineTo(12, 28);
-    w.startNewSubPath(37, 26); w.lineTo(28, 25); w.startNewSubPath(37, 30); w.lineTo(28, 28);
-    g.strokePath(w, juce::PathStrokeType(1.0f * s, juce::PathStrokeType::curved, juce::PathStrokeType::rounded), t);
+void jp::drawCat(juce::Graphics& g, juce::Rectangle<float> r) {
+    static const std::unique_ptr<juce::Drawable> mark = [] { auto x = juce::parseXML(juce::String::fromUTF8(IconData::catmark_svg, IconData::catmark_svgSize)); return x ? juce::Drawable::createFromSVG(*x) : nullptr; }();
+    if (mark) mark->drawWithin(g, r, juce::RectanglePlacement::centred, 1.0f);
 }
 
 static const juce::Image& woodImage(bool left) {

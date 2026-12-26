@@ -27,6 +27,10 @@ Every release has `JPurrr-8000-v<version>.zip`: one zip with a folder for each s
 
 ## Linux
 
+Double click `JPurrr-8000-Setup` in the linux folder of the zip and click Install. No password, no internet, and it also reaches DAWs installed as a Flatpak (Bitwig on Bazzite, for example). Open it again to remove the synth.
+
+By hand:
+
 1. Download `JPurrr-8000-<version>-Linux-x86_64.tar.gz` from the releases page and unpack it.
 2. Open a terminal in the unpacked folder and run `./install.sh`.
 
@@ -76,9 +80,9 @@ Every page has its own height at the same width, so nothing is cut off and nothi
 
 | Page | Without the piano | With the piano (PREVIEW on) |
 |---|---|---|
-| SOUND | 931 px | 1105 px |
-| FX, CHAIN | 961 px | 1135 px |
-| FX, MASTER | 1099 px | 1273 px |
+| SOUND | 913 px | 1087 px |
+| FX, CHAIN | 943 px | 1117 px |
+| FX, MASTER | 1081 px | 1255 px |
 
 EDIT PARTS (SOUND page only) adds the PARTS band, 175 px more. The PLAYER bar (see below) adds 48 px. When you drag the window bigger or smaller, the shape of the current page stays the same.
 

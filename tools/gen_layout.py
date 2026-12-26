@@ -163,6 +163,8 @@ w('const int kChromeH = %d;' % d['design']['chromeH'])
 ch = d['chrome']
 def first(k): return [i for i in ch if i['k'] == k]
 cheeks = first('cheek')
+_r = [c for c in cheeks if c['side']=='r'][0]['rect']
+assert abs(_r['x'] + _r['w'] - 2920) < 1, 'the layout is %.0f wide, not 2920: the mockup was measured at the wrong zoom' % (_r['x'] + _r['w'])
 w('const Rect kHdr = %s, kFtr = %s, kCheekL = %s, kCheekR = %s, kPname = %s, kPinfo = %s, kMsg = %s;' % tuple(R(x['rect']) for x in [first('hdr')[0], first('ftr')[0], [c for c in cheeks if c['side']=='l'][0], [c for c in cheeks if c['side']=='r'][0], first('pname')[0], first('pinfo')[0], first('msg')[0]]))
 
 # looks

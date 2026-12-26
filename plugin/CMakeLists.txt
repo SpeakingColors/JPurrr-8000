@@ -51,7 +51,7 @@ if(APPLE OR WIN32)
 endif()
 
 # The window icon of the Linux standalone (JUCE does not set one itself). Own header so it does not clash with the fonts.
-juce_add_binary_data(JPurrrIcon HEADER_NAME IconData.h NAMESPACE IconData SOURCES ${JP_ICON_DIR}/jpurrr-8000-256.png)
+juce_add_binary_data(JPurrrIcon HEADER_NAME IconData.h NAMESPACE IconData SOURCES ${JP_ICON_DIR}/jpurrr-8000-256.png ${JP_ICON_DIR}/cat-mark.svg)
 
 file(GLOB JPURRR_FONT_FILES CONFIGURE_DEPENDS Resources/fonts/*.ttf)
 juce_add_binary_data(JPurrrFonts SOURCES ${JPURRR_FONT_FILES})

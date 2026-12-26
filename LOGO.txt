@@ -1,0 +1,5 @@
+The Studio 87 cat head (in the window, the icon, the pictures and the mockup) is original artwork by Studio 87.
+Copyright Studio 87, all rights reserved. It is not covered by the AGPL licence of the code.
+You may pass on unmodified copies of JPurrr-8000 with it. If you publish a changed version, please replace the logo with your own.
+
+Files: assets/icon/, installer/**/jpurrr-8000.*, docs/favicon.png, docs/apple-touch-icon.png and the pictures in docs/ (the mockup included).

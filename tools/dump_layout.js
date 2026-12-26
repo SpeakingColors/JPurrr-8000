@@ -1,4 +1,4 @@
-// Dumps the geometry of the approved mockup (docs/mockups/JPurrr-8000-mockup-v3.5.html) to data/layout.json.
+// Dumps the geometry of the approved mockup (docs/mockups/JPurrr-8000-mockup-v3.16.html) to data/layout.json.
 // The plugin window is generated from this file (tools/gen_layout.py), so a re-dump updates the plugin.
 // Usage: node tools/dump_layout.js [out.json]      (needs Playwright, no network)
 const fs = require('fs'), path = require('path');

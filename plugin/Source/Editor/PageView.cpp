@@ -180,7 +180,7 @@ void PageView::paint(juce::Graphics& g) {
         g.setColour(L[pnl2]); g.fillRoundedRectangle(r, 6.0f);
         g.setColour(L[sbd]); g.drawRoundedRectangle(r.reduced(0.5f), 6.0f, 1.0f);
     }
-    for (auto& c : page.cats) drawCat(g, juce::Rectangle<float>(c.r.x, c.r.y, c.r.w, c.r.h), L[logo]);
+    for (auto& c : page.cats) drawCat(g, juce::Rectangle<float>(c.r.x, c.r.y, c.r.w, c.r.h));
     for (int i = 0; i < page.texts.n; ++i) {
         if (skipText[(size_t) i]) continue;
         const Text& t = page.texts[i];

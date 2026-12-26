@@ -14,6 +14,12 @@ cat <<EOF
 
 A free and open source synth in the spirit of the late 90s JP series (VST3 and standalone), with its own mix ready FX chain.
 
+## New in 0.3.6
+
+- **Fixed: the window.** In 0.3.4 and 0.3.5 all controls were squeezed into the left part of the window and overlapped. Everything is back in its place.
+- The newer Studio 87 cat head, with six slightly detuned copies, like a Super Saw.
+- No sound changes. Your sounds and projects load as before.
+
 ## Downloads
 
 | System | File |

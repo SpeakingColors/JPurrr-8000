@@ -599,7 +599,7 @@ void DialogLayer::openSettings() {
 
 // ------------------------------------------------------------------------------------------------ About
 void DialogLayer::openAbout() {
-    auto& f = begin("About & Support", 640);
+    auto& f = begin("About & Support", 760);
     auto* p1 = f.add<Para>(root, std::vector<PR>{ b("JPurrr-8000"), n(" by Studio 87. Free and open source (AGPL-3.0-or-later). Works 100% offline.") });
     auto* p2 = f.add<Para>(root, std::vector<PR>{ n("A virtual analog synth in the spirit of the late 90s JP series: Super Saw oscillators, 12 or 24 dB filter, multi effects and delay. Not affiliated with or endorsed by Roland or Arturia. All names belong to their owners.") });
     auto* ul = f.add<BulletList>(root);

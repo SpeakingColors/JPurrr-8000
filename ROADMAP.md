@@ -47,6 +47,10 @@ Rough order. Nothing here is promised for a date.
 - New headless test `jpurrr_enginecheck` (settings round trip, fallback to defaults, the processor passes the options to the synth).
 - Fixed the docs: the PLAYER switch is in the VOLUME box next to PREVIEW, not in the CONTROLLER box.
 
+## Done in 0.3.6
+- Window: the layout was measured from the mockup at 72 percent in 0.3.4, so the controls sat in the left part and overlapped. Measured again; the tools now stop when the size is wrong.
+- No footer strip, newer cat head with its detuned copies.
+
 ## Done in 0.3.5
 - Linux: JPurrr-8000-Setup, one file to double click (plugin, app, manual, DAWs installed as a Flatpak). No sound changes.
 

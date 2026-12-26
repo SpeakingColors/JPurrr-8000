@@ -27,10 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MAN = ROOT / "docs" / "manual"
 FONTS = ROOT / "plugin" / "Resources" / "fonts"
 
-CAT = ('<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#f2a43a" d="M5 5l10 8c3-1 7-1 10 0l10-8 1 19c0 8-7 13-16 13S4 32 4 24z"/>'
-       '<circle cx="14.5" cy="23" r="2.6" fill="#121843"/><circle cx="25.5" cy="23" r="2.6" fill="#121843"/>'
-       '<path d="M18.3 27h3.4L20 29.2z" fill="#121843"/>'
-       '<path d="M3 26l9-1M3 30l9-2M37 26l-9-1M37 30l-9-2" stroke="#121843" stroke-width="1" fill="none" stroke-linecap="round"/></svg>')
+CAT = (ROOT / 'assets/icon/cat-mark.svg').read_text(encoding='utf-8').strip().replace('<svg ', '<svg aria-hidden="true" ', 1)
 
 
 def project_version():
@@ -116,7 +113,7 @@ body{margin:0;background:#fff}
 .toc li{display:flex;align-items:baseline;gap:2mm;padding:.15mm 0;margin:0}
 .toc li .lbl{white-space:nowrap}
 .toc li .dots{flex:1;border-bottom:1px dotted #9aa3b8;transform:translateY(-1mm)}
-.toc li.l1{margin-top:2.4mm;font-weight:600;font-size:11pt}
+.toc li.l1{margin-top:1.8mm;font-weight:600;font-size:11pt}
 .toc li.l2{padding-left:7mm;font-size:9.2pt;color:#2b3350}
 .toc .pg{font-variant-numeric:tabular-nums;color:var(--mut)}
 h1,h2,h3{font-family:'Barlow Condensed',sans-serif;color:var(--navy);break-after:avoid}
@@ -203,12 +200,10 @@ def main():
     reader = PdfReader(str(out))
     toc_pages = 2
     first = re.sub(r"\s+", "", heads[0][1] + heads[0][2])
-    last = re.sub(r"\s+", "", heads[-1][1] + heads[-1][2])
     for i in range(1, len(reader.pages)):
         t = re.sub(r"\s+", "", reader.pages[i].extract_text() or "")
-        if first in t and last not in t:   # the TOC page lists every heading, a chapter page does not
+        if first in t:   # the TOC lists it first, the chapter itself comes after: keep the last page that has it
             toc_pages = i
-            break
     pages, total = find_pages(out, heads, toc_pages)
     html_path.write_text(build_html(body, heads, pages, ver), encoding="utf-8")
     asyncio.run(to_pdf(html_path, out))

@@ -28,8 +28,7 @@ inline void drawTextAt(juce::Graphics& g, const char* utf8, float x, float base,
 void drawSection(juce::Graphics& g, const Look& L, const layout::Sec& s);   // a section frame with its title rules (page sections and the PARTS band)
 void drawLed(juce::Graphics& g, juce::Rectangle<float> r, bool on, const Look& L);
 void drawHeaderButton(juce::Graphics& g, juce::Rectangle<float> r, const juce::String& text, const Look& L, bool on, bool hover, bool square);
-juce::Path catPath();                                    // the cat head of the logo (viewBox 0 0 40 40)
-void drawCat(juce::Graphics& g, juce::Rectangle<float> r, juce::Colour fill);
+void drawCat(juce::Graphics& g, juce::Rectangle<float> r);
 void drawWood(juce::Graphics& g, juce::Rectangle<float> r, bool left);
 // v3.3 keyboard strip (#kbd), drawn in pieces so the live strip can paint keys and wheels in their own components.
 // y0 = Page::stripY; all x are window x. lit = 128 flags (pressed keys) or nullptr.
