@@ -47,6 +47,9 @@ Rough order. Nothing here is promised for a date.
 - New headless test `jpurrr_enginecheck` (settings round trip, fallback to defaults, the processor passes the options to the synth).
 - Fixed the docs: the PLAYER switch is in the VOLUME box next to PREVIEW, not in the CONTROLLER box.
 
+## Done in 0.3.5
+- Linux: JPurrr-8000-Setup, one file to double click (plugin, app, manual, DAWs installed as a Flatpak). No sound changes.
+
 ## Done in 0.3.4
 - Filter TYPE is now a drop down menu with 10 types: HPF, BPF, LPF (JP-8000), NOTCH, PEAK, and the extras MOOG LADDER, ACID, SCREAMER, FORMANT, COMB. Exported to the JP-8000 as LPF with a note. Mockup v3.15 has the same menu and preview sound (Web Audio approximations).
 - SAW HP: SOFT (one pole at 0.8 x pitch, every earlier sound) or STEEP (2 pole Butterworth at the pitch, Szabo). Both Super Saw stacks.

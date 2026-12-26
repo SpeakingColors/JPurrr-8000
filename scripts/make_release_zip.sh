@@ -19,7 +19,7 @@ DMG="$NAME-macOS.dmg"
 LIN="$NAME-Linux-x86_64.tar.gz"
 MANUAL="JPurrr-8000-manual.pdf"
 
-need="$WIN $LIN $MANUAL"
+need="$WIN $LIN JPurrr-8000-Setup $MANUAL"
 [ "${SKIP_MACOS:-false}" = true ] || need="$need $MAC $DMG"
 for f in $need; do
     [ -f "$DIST/$f" ] || { echo "Error: $DIST/$f not found" >&2; exit 1; }
@@ -41,7 +41,8 @@ trap 'rm -rf "$STAGE"' EXIT
 D="$STAGE/JPurrr-8000-$TAG"
 mkdir -p "$D/windows" "$D/linux"
 cp "$DIST/$WIN" "$D/windows/"
-cp "$DIST/$LIN" "$D/linux/"
+cp "$DIST/$LIN" "$DIST/JPurrr-8000-Setup" "$D/linux/"
+chmod 755 "$D/linux/JPurrr-8000-Setup"
 if [ "${SKIP_MACOS:-false}" != true ]; then
     mkdir -p "$D/macos"
     cp "$DIST/$MAC" "$DIST/$DMG" "$D/macos/"
