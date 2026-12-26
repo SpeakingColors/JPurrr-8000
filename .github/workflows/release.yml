@@ -147,7 +147,7 @@ jobs:
         run: |
           mkdir -p native && tar -C "build/plugin/JPurrr8000_artefacts/$BUILD_TYPE/VST3" -czf "native/$NAME-linux-vst3.tar.gz" "$PRODUCT.vst3"
           mkdir -p app && cp "build/plugin/JPurrr8000_artefacts/$BUILD_TYPE/Standalone/$PRODUCT" app/app
-          cmake -S packaging/linux-setup -B build-setup -DCMAKE_BUILD_TYPE=Release -DFETCHCONTENT_SOURCE_DIR_JUCE="$PWD/build/_deps/juce-src"
+          cmake -S packaging/linux-setup -B build-setup -DCMAKE_BUILD_TYPE=Release      # fetches its own JUCE: the plugin uses an older one
           cmake --build build-setup --parallel 4
           cp build-setup/S87Setup_artefacts/Release/S87Setup app/stub
           cp docs/manual/JPurrr-8000-manual.pdf app/manual.pdf
